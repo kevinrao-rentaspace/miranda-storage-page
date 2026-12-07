@@ -61,7 +61,22 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 /* size-category filter */
 .sizes{padding:8px 0 36px}
 .sizes .sub{margin:0 0 16px;color:var(--mute);font-size:15px}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+/* carousel: a part of the next card peeks in to show it scrolls */
+.sizehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+.sizehead .sub{margin:0}
+.carnav{display:flex;gap:8px;flex:none}
+.carnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.carnav button:hover:not(:disabled){border-color:var(--ink)}
+.carnav button:disabled{opacity:.35;cursor:default}
+.cats{--peek:4.3;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--peek) - 1) * 16px) / var(--peek));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:2px 2px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cats::-webkit-scrollbar{display:none}
+@media(pointer:fine){.cats{cursor:grab}}
+.cats.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.cats>*{scroll-snap-align:start}
+@media(prefers-reduced-motion:no-preference){.cats{scroll-behavior:smooth}}
+.cardots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.cardots span{width:7px;height:7px;border-radius:50%;background:#D5D8DE;transition:background .2s,width .2s}
+.cardots span.on{background:var(--ink);width:20px;border-radius:4px}
 .cat{position:relative;background:#fff;border:1px solid #E7E1D8;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
 .cat:hover{box-shadow:0 8px 20px -12px rgba(11,27,63,.3)}
 .cat.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
@@ -165,8 +180,8 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 .dlg>div{max-height:85vh;overflow:auto}
 .dlg h3{margin:0 0 8px}.dlg p{margin:0 0 14px;color:var(--sub);font-size:15px;white-space:pre-line}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:60;max-width:90vw}
-@media(max-width:1000px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat .cpic{height:90px}.sg{top:60px;right:6px}.cat p{display:none}.cat .cb{padding:12px}.cat h3{font-size:15px}.more-cat{grid-column:1/-1}}
+@media(max-width:1000px){.cats{--peek:3.3}}
+@media(max-width:700px){.cats{--peek:1.7;gap:12px;grid-auto-columns:calc((100% - (var(--peek) - 1) * 12px) / var(--peek))}.carnav{display:none}.cat .cpic{height:96px}.sg{top:66px;right:8px}.cat .cb{padding:12px 14px 14px}.cat h3{font-size:16px}.cat p{font-size:13px}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}nav.main{display:none}}
 @media(max-width:760px){.hours{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}.tabs{height:30px}.ftab{font-size:11px;padding:0 12px}
@@ -277,10 +292,17 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
     </div>
   </section>
   <ul class="ticks"><li>365-day access</li><li>24/7 CCTV &amp; alarms</li><li>Convenient access</li><li>Free move-in truck &amp; driver</li><li>Fast lifts</li><li>Student lockers</li><li>Trailer hire</li><li>Box &amp; lock shop</li></ul>
-  <section class="sizes" aria-labelledby="sizesh">
-    <h2 id="sizesh">Choose a unit size</h2>
-    <p class="sub">Pick a size to see its units and prices at Miranda.</p>
+  <section class="sizes" aria-labelledby="sizesh" aria-roledescription="carousel">
+    <div class="sizehead">
+      <div><h2 id="sizesh">Choose a unit size</h2>
+      <p class="sub">Pick a size to see its units and prices at Miranda.</p></div>
+      <div class="carnav">
+        <button type="button" id="carPrev" aria-label="Previous sizes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" id="carNext" aria-label="Next sizes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
     <div class="cats" id="cats"></div>
+    <div class="cardots" id="cardots" aria-hidden="true"></div>
   </section>
 </div>
 
@@ -546,10 +568,34 @@ function renderCats(){
       <button class="sg" type="button" data-sg="${k}" aria-label="Size guide: ${esc(c[0])}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M6 1h3v3M9 1L5.5 4.5M4 9H1V6M1 9l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Size guide</button>
       <div class="cb"><h3><button class="catpick" type="button" data-cat="${k}" aria-pressed="${cat===c[0]}">${esc(c[0])}</button></h3>
       <span class="rng">${c[1]}</span><p>${esc(c[2])}</p>
-      <span class="meta${us.length?'':' none'}">${us.length?`${us.length} size${us.length>1?'s':''} · from $${from}/mo`:'Ask in store'}</span></div></div>`;}).join('')+
+      <span class="meta${us.length?'':' none'}">${us.length?`From $${from}/mo`:'Ask in store'}</span></div></div>`;}).join('')+
     `<div class="more-cat"><span class="eyebrow">Size and price guides</span><h3>Want more detail?</h3><p>See what fits in each size, and what each one costs.</p>
       <button class="cta" type="button" id="sgAll">Size guide</button><a class="cta ghost" href="#units" id="pgAll">Price guide</a></div>`;
+  carUpdate();
 }
+// size carousel: arrows page by the cards in view, dots show the page
+function carStep(){const c=$('#cats'),f=c.firstElementChild,s=c.children[1];return f&&s?s.offsetLeft-f.offsetLeft:c.clientWidth;}
+function carUpdate(){
+  const c=$('#cats'),max=c.scrollWidth-c.clientWidth;
+  $('#carPrev').disabled=c.scrollLeft<=2;$('#carNext').disabled=c.scrollLeft>=max-2;
+  const pages=Math.max(1,Math.ceil(c.scrollWidth/c.clientWidth-.05)),pg=max>0?Math.round(c.scrollLeft/max*(pages-1)):0;
+  $('#cardots').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<span class="${i===pg?'on':''}"></span>`).join(''):'';
+}
+function carGo(dir){const c=$('#cats'),step=carStep(),n=Math.max(1,Math.floor((c.clientWidth+16)/step));c.scrollBy({left:dir*n*step});}
+// mouse drag to swipe (touch and trackpads already swipe natively)
+{const c=$('#cats');let down=false,x0=0,s0=0,moved=false;
+ c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=c.scrollLeft;});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;
+   if(!moved&&Math.abs(dx)>5){moved=true;c.classList.add('dragging');}
+   if(moved){c.scrollLeft=s0-dx;e.preventDefault();}});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;if(!moved)return;
+   const step=carStep(),target=Math.round(c.scrollLeft/step)*step;c.classList.remove('dragging');c.scrollTo({left:target});});
+ // a drag shouldn't count as a click on the card under the pointer
+ c.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+ c.addEventListener('dragstart',e=>e.preventDefault());}
+$('#carPrev').addEventListener('click',()=>carGo(-1));
+$('#carNext').addEventListener('click',()=>carGo(1));
+{let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(carUpdate);};$('#cats').addEventListener('scroll',q,{passive:true});addEventListener('resize',q);}
 function render(){
   const full=U.filter(u=>(!cat||u.cat===cat)&&(!ground||u.floor==='G')).sort((a,b)=>a.a-b.a||a.std-b.std);
   const overview=!cat, cards=[];
