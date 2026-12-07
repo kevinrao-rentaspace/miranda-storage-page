@@ -114,7 +114,12 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px}
 .card h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .sclass{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:#F1F2F5;color:#3A4458}
-.sclass.small{background:#E6F4F1;color:#0F5E52}.sclass.medium{background:#E8EEFB;color:#1E3F8F}.sclass.large{background:#F1E9FA;color:#5B2A86}
+.sdiv{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:8px}
+.sdiv:first-child{margin-top:0}
+.sdiv::after{content:"";flex:1;height:1px;background:var(--line)}
+.sdiv .sclass{margin:0;font-size:13px;padding:5px 12px}
+.sdiv .sdr{font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.sclass{background:#F1E9FA;color:#5B2A86}
 .sz{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--sub)}
 .fit{font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;background:none;border:0;padding:0;color:var(--ink);min-height:28px}
 .feat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -313,6 +318,9 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
     <div><h2 id="uh">Available units at Miranda</h2><div class="mlabel" id="count"></div></div>
     <div class="filters" role="group" aria-label="Filter units">
       <button class="chipbtn" id="clear" aria-pressed="true">All sizes</button>
+      <button class="chipbtn" data-sclass="Small" aria-pressed="false">Small</button>
+      <button class="chipbtn" data-sclass="Medium" aria-pressed="false">Medium</button>
+      <button class="chipbtn" data-sclass="Large" aria-pressed="false">Large</button>
       <button class="chipbtn" id="gf" aria-pressed="false">Ground floor only</button>
     </div>
   </div>
@@ -509,7 +517,10 @@ let cat=null, ground=false;
 const open=new Set(); // sizes expanded in the one-per-size view
 let focus=null; // size opened from its own card: other sizes are hidden until Show less
 const expandable=full=>CATS.map(c=>c[0]).filter(n=>full.filter(u=>u.cat===n).length>1);
-const units=()=>U.filter(u=>!ground||u.floor==='G');
+let sclass=null; // Small / Medium / Large filter
+const units=()=>U.filter(u=>(!ground||u.floor==='G')&&(!sclass||sizeClass(u.a)===sclass));
+const SIZERANGE={Small:'Up to 4m²',Medium:'4m² to 15.5m²',Large:'15.5m² and over'};
+const divider=s=>`<div class="sdiv" role="heading" aria-level="3"><span class="sclass ${s.toLowerCase()}">${s}</span><span class="sdr">${SIZERANGE[s]}</span></div>`;
 const goUnits=()=>$('#units').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const eff=u=>u.pct?u.pp:u.std;
 // one card per size category: the cheapest unit that can be reserved now
@@ -551,7 +562,7 @@ function card(u,extra){
   const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months`:`${u.pct}% off first month`):'';
   return `<div class="cell"><div class="tabs">${tabs.map((t,k)=>`<span class="ftab" style="background:${t[1]};color:${t[2]};z-index:${10-k}">${t[3]}${t[0]}</span>`).join('')}</div>
   <article class="card${tabs.length?' tabbed':''}"><div class="pic">${pic(u)}</div><div class="body">
-    <div><span class="sclass ${sizeClass(u.a).toLowerCase()}">${sizeClass(u.a)}</span><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m × ${u.w}m (L×W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
+    <div><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m × ${u.w}m (L×W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
     <ul class="feat"><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>      <li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li></ul>
     <div class="rule"></div>
     <div class="pr">${promo?`<span class="plabel">${per}</span>`:'<span class="mlabel">Monthly price</span>'}
@@ -601,31 +612,34 @@ $('#carPrev').addEventListener('click',()=>carGo(-1));
 $('#carNext').addEventListener('click',()=>carGo(1));
 {let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(carUpdate);};$('#cats').addEventListener('scroll',q,{passive:true});addEventListener('resize',q);}
 function render(){
-  const full=U.filter(u=>(!cat||u.cat===cat)&&(!ground||u.floor==='G')).sort((a,b)=>a.a-b.a||a.std-b.std);
+  const full=units().filter(u=>!cat||u.cat===cat).sort((a,b)=>a.a-b.a||a.std-b.std);
   const overview=!cat, cards=[];
   if(overview){
     // one space per size; an opened size lists its other spaces straight after it
     onePerCat(full).filter(r=>!focus||r.cat===focus).forEach(r=>{
       const rest=full.filter(x=>x.cat===r.cat&&x!==r), isOpen=open.has(r.cat)&&rest.length>0;
-      cards.push(card(r,{n:rest.length,open:isOpen}));
-      if(isOpen)rest.forEach(x=>cards.push(card(x,{n:0})));
+      cards.push({u:r,h:card(r,{n:rest.length,open:isOpen})});
+      if(isOpen)rest.forEach(x=>cards.push({u:x,h:card(x,{n:0})}));
     });
-  }else full.forEach(u=>cards.push(card(u,null)));
+  }else full.forEach(u=>cards.push({u,h:card(u,null)}));
   const list={length:cards.length};
-  $('#grid').innerHTML=cards.length?cards.join(''):
+  // a Small / Medium / Large divider starts each size group
+  let prev='';const out=cards.map(({u,h})=>{const s=sizeClass(u.a),d=s!==prev?divider(s):'';prev=s;return d+h;});
+  $('#grid').innerHTML=cards.length?out.join(''):
     (cat==='Locker'?'<div class="empty">Lockers aren\'t listed online for Miranda. Call <a href="tel:0287580000">(02) 8758 0000</a> to check availability.</div>':'<div class="empty">No units match this filter. Try another size.</div>');
-  $('#uh').textContent=cat?`${cat} units at Miranda`:focus?`${focus} spaces at Miranda`:'Available units at Miranda';
+  $('#uh').textContent=cat?`${cat} units at Miranda`:focus?`${focus} spaces at Miranda`:sclass?`${sclass} units at Miranda`:'Available units at Miranda';
   const gf=ground?' · ground floor':'';
+  document.querySelectorAll('[data-sclass]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sclass===sclass));
   $('#count').textContent=(!overview||focus)?`${list.length} space${list.length===1?'':'s'}${gf} · smallest first`:
     !open.size?`One space from each size${gf} · ${full.length} spaces in total`:list.length<full.length?`${list.length} of ${full.length} spaces${gf}`:`All ${full.length} spaces${gf}`;
   const exp=expandable(full), allOpen=exp.length>0&&exp.every(c=>open.has(c));
   $('#more').hidden=!overview||!!focus||!exp.length;
   $('#more').setAttribute('aria-expanded',allOpen);
   $('#more').innerHTML=allOpen?`Show less spaces${chevUp}`:`See more spaces${chevDown}`;
-  $('#clear').setAttribute('aria-pressed',!cat);$('#gf').setAttribute('aria-pressed',ground);
+  $('#clear').setAttribute('aria-pressed',!cat&&!sclass);$('#gf').setAttribute('aria-pressed',ground);
   renderCats();
 }
-function setCat(c){cat=(cat===c?null:c);open.clear();focus=null;render();if(cat)goUnits();}
+function setCat(c){cat=(cat===c?null:c);sclass=null;open.clear();focus=null;render();if(cat)goUnits();}
 $('#cats').addEventListener('click',e=>{
   const p=e.target.closest('[data-cat]'),g=e.target.closest('[data-sg]');
   if(g){const c=CATS[g.dataset.sg];openDlg(`${c[0]} · ${c[1]}`,FIT[c[0]],g);return;}
@@ -633,7 +647,10 @@ $('#cats').addEventListener('click',e=>{
   if(e.target.closest('#sgAll'))openDlg('Size guide',CATS.map(c=>`${c[0]} (${c[1]}): ${c[2]}`).join('\n\n'),e.target.closest('#sgAll'));
   if(e.target.closest('#pgAll')){cat=null;focus=null;expandable(units()).forEach(c=>open.add(c));render();}
 });
-$('#clear').addEventListener('click',()=>{cat=null;focus=null;open.clear();render();});
+$('#clear').addEventListener('click',()=>{cat=null;sclass=null;focus=null;open.clear();render();});
+// Small / Medium / Large: one at a time, click again to clear; replaces a size picked in the carousel
+document.querySelectorAll('[data-sclass]').forEach(b=>b.addEventListener('click',()=>{
+  sclass=sclass===b.dataset.sclass?null:b.dataset.sclass;cat=null;focus=null;open.clear();render();}));
 $('#gf').addEventListener('click',()=>{ground=!ground;render();});
 $('#more').addEventListener('click',()=>{
   const exp=expandable(units());
