@@ -113,6 +113,8 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .pic svg{width:100%;height:100%}
 .body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px}
 .card h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.sclass{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:#F1F2F5;color:#3A4458}
+.sclass.small{background:#E6F4F1;color:#0F5E52}.sclass.medium{background:#E8EEFB;color:#1E3F8F}.sclass.large{background:#F1E9FA;color:#5B2A86}
 .sz{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--sub)}
 .fit{font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;background:none;border:0;padding:0;color:var(--ink);min-height:28px}
 .feat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -537,6 +539,8 @@ function seeBtn(u,x){
   if(!x.n)return '<span class="seecat gap" aria-hidden="true"></span>';
   return `<button class="seecat${x.open?' less':''}" type="button" data-seecat="${esc(u.cat)}" aria-expanded="${x.open}">${x.open?`Show less ${esc(u.cat)} spaces${chevUp}`:`Show more ${esc(u.cat)} spaces${chevDown}`}</button>`;
 }
+// Small: up to 4m², Medium: over 4m² to under 15.5m², Large: 15.5m² and over
+const sizeClass=a=>a<=4?'Small':a<15.5?'Medium':'Large';
 function card(u,extra){
   const tabs=[];
   if(u.left&&u.pct>=50)tabs.push(['Store special','#FFA600','#0B1B3F',star]);
@@ -547,7 +551,7 @@ function card(u,extra){
   const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months`:`${u.pct}% off first month`):'';
   return `<div class="cell"><div class="tabs">${tabs.map((t,k)=>`<span class="ftab" style="background:${t[1]};color:${t[2]};z-index:${10-k}">${t[3]}${t[0]}</span>`).join('')}</div>
   <article class="card${tabs.length?' tabbed':''}"><div class="pic">${pic(u)}</div><div class="body">
-    <div><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m × ${u.w}m (L×W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
+    <div><span class="sclass ${sizeClass(u.a).toLowerCase()}">${sizeClass(u.a)}</span><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m × ${u.w}m (L×W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
     <ul class="feat"><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>      <li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li></ul>
     <div class="rule"></div>
     <div class="pr">${promo?`<span class="plabel">${per}</span>`:'<span class="mlabel">Monthly price</span>'}
