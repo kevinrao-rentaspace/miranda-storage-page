@@ -224,6 +224,26 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
  .card{border-radius:14px}.pic{height:150px}.body{padding:16px;gap:10px}.card h3{font-size:18px}.sz{flex-direction:column;align-items:flex-start;gap:0;font-size:13px}
  .feat li{font-size:11.5px;padding:4px 8px}.price{font-size:30px}.price small{font-size:14px}.cta{height:48px}.facts{grid-template-columns:minmax(0,1fr)}.top .pill:not(.go){display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
 main{padding-top:32px}
+.shd{display:flex;align-items:center;gap:12px}
+button.svid{border:0;background:none;padding:0;cursor:pointer}
+.sgdlg{position:fixed;inset:0;background:rgba(11,27,63,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.sgdlg.on{display:flex}
+.sgbox{background:#fff;border-radius:16px;padding:20px 24px 24px;width:100%;max-width:540px;max-height:92vh;overflow:auto;text-align:center}
+.sghead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;text-align:left}
+.sghead h2{margin:0;font-size:22px;font-weight:800;color:#0B1B3F}
+.sgx{border:0;background:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#0B1B3F;cursor:pointer;border-radius:50%;margin-right:-8px}
+.sgx:hover{background:#F1F2F5}
+.sgtabs,.sgpills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.sgtabs button,.sgpills button{font:inherit;font-weight:700;font-size:14px;height:36px;padding:0 18px;border-radius:999px;border:1.5px solid #E5E7EB;background:#fff;color:#3A3F47;cursor:pointer}
+.sgpills button{height:38px;font-size:14px}
+.sgtabs button[aria-pressed=true],.sgpills button[aria-pressed=true]{background:#3A3F47;border-color:#3A3F47;color:#fff}
+.sgimg{margin:16px auto 18px;width:100%;max-width:440px;aspect-ratio:2/1;border-radius:4px;background:linear-gradient(#F4F1EC,#EAE5DD);display:flex;align-items:flex-end;overflow:hidden}
+.sgimg svg{width:100%;height:auto}
+.sgcmp{margin:0 0 10px;font-size:14.5px;font-weight:700;color:#0B1B3F}
+.sgname{margin:18px 0 6px;font-size:17px;color:#0B1B3F}.sgname b{font-weight:800}
+.sgdesc{margin:0 auto 18px;font-size:14.5px;line-height:1.6;color:var(--sub);max-width:470px}
+.sgsel{font:inherit;font-weight:700;font-size:14.5px;height:44px;padding:0 34px;border:0;border-radius:999px;background:#FFA600;color:#0B1B3F;cursor:pointer}
+.sgsel:hover{background:#F29A00}
 </style>
 </head>
 <body>
@@ -263,6 +283,18 @@ main{padding-top:32px}
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div><h3 id="dt"></h3><p id="dp"></p><button class="cta" id="dclose" style="height:44px">Got it</button></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="sgdlg" id="sg" role="dialog" aria-modal="true" aria-labelledby="sgt"><div class="sgbox">
+  <div class="sghead"><h2 id="sgt">Storage Size Guide</h2><button type="button" class="sgx" id="sgx" aria-label="Close size guide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="sgtabs" role="group" aria-label="Size class">
+    <button type="button" data-sgc="Small">Small</button><button type="button" data-sgc="Medium">Medium</button><button type="button" data-sgc="Large">Large</button>
+  </div>
+  <div class="sgimg" id="sgimg"></div>
+  <p class="sgcmp" id="sgcmp"></p>
+  <div class="sgpills" id="sgpills" role="group" aria-labelledby="sgcmp"></div>
+  <p class="sgname" id="sgname" aria-live="polite"></p>
+  <p class="sgdesc" id="sgdesc"></p>
+  <button type="button" class="sgsel" id="sgsel">Select this unit category</button>
+</div></div>
 
 <script>
 {
@@ -315,9 +347,13 @@ let sclass=null; // Small / Medium / Large filter
 const units=()=>U.filter(u=>(!ground||u.floor==='G')&&(!sclass||sizeClass(u.a)===sclass));
 const SIZERANGE={Small:'Up to 4m²',Medium:'4m² to 15.5m²',Large:'15.5m² and over'};
 const SIZEDESC={Small:'Suitable for small personal belongings including suitcases. Cupboard (shown) is the size of a generous closet, walk-in wardrobe or home office.',Medium:'Equates to about the size of an average size room. Ideal for storing the contents of a one-bedroom apartment.',Large:'Ideal for a 3-4 bedroom house. Also suitable as a car space, depending on vehicle width and unit configuration.'};
-const SIZEVID={Medium:'https://vimeo.com/834643099?fl=pl&fe=cm',Large:'https://vimeo.com/834643250?fl=pl&fe=cm'};
 const infoIco='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>';
-const divider=s=>`<div class="sgrp"><div class="sdiv" role="heading" aria-level="3"><span class="sclass ${s.toLowerCase()}">${s}</span><span class="sdr">${SIZERANGE[s]}</span>${SIZEVID[s]?`<a class="svid" href="${SIZEVID[s]}" target="_blank" rel="noopener" aria-label="More about ${s} units (opens a video on Vimeo)" title="More about ${s} units">${infoIco}</a>`:''}</div><p class="sdesc">${SIZEDESC[s]}</p></div>`;
+const divider=s=>`<div class="sgrp"><div class="sdiv"><span class="shd" role="heading" aria-level="3"><span class="sclass ${s.toLowerCase()}">${s}</span><span class="sdr">${SIZERANGE[s]}</span></span><button type="button" class="svid" data-sg="${s}" aria-label="${s} size guide" title="${s} size guide">${infoIco}</button></div><p class="sdesc">${SIZEDESC[s]}</p></div>`;
+// Size guide overlay: Small / Medium / Large tabs, then the sizes in that class to compare
+const SG={Small:[['Locker','Up to 1.5m²'],['Cupboard','1.5m² - 4m²']],
+  Medium:[['Quarter Garage','4m² - 7.5m²'],['Half Garage','7.5m² - 10m²'],['3/4 Garage','10.5m² - 15m²']],
+  Large:[['Single Garage','15.5m² - 20m²'],['Oversized Garage','18m² - 27m²']]};
+let sgClass='Small',sgIdx=0,sgFrom=null;
 const goUnits=()=>$('#units').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const eff=u=>u.pct?u.pp:u.std;
 // one card per size category: the cheapest unit that can be reserved now
@@ -451,6 +487,34 @@ function openDlg(t,p,from){last=from;$('#dt').textContent=t;$('#dp').textContent
 function closeDlg(){dlg.classList.remove('on');if(last)last.focus();}
 $('#dclose').addEventListener('click',closeDlg);dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))closeDlg();});
+// Size guide overlay
+const sg=$('#sg');
+function sgRender(){
+  const list=SG[sgClass],[name,range]=list[sgIdx],c=CATS.find(x=>x[0]===name);
+  sg.querySelectorAll('[data-sgc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sgc===sgClass));
+  $('#sgimg').innerHTML=catPic(c);
+  $('#sgcmp').textContent=`Tap to compare ${sgClass.toLowerCase()} sizes`;
+  $('#sgpills').innerHTML=list.map((s,i)=>`<button type="button" data-sgi="${i}" aria-pressed="${i===sgIdx}">${s[1]}</button>`).join('');
+  $('#sgname').innerHTML=`<b>${esc(name)}</b> ${range}`;
+  $('#sgdesc').textContent=c[2];
+}
+function openSg(cls,from){sgClass=cls;sgIdx=0;sgFrom=from;sgRender();sg.classList.add('on');document.body.style.overflow='hidden';$('#sgx').focus();}
+function closeSg(){sg.classList.remove('on');document.body.style.overflow='';if(sgFrom)sgFrom.focus();}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)openSg(b.dataset.sg,b);});
+sg.addEventListener('click',e=>{
+  if(e.target===sg||e.target.closest('#sgx'))return closeSg();
+  const t=e.target.closest('[data-sgc]'),p=e.target.closest('[data-sgi]');
+  if(t){sgClass=t.dataset.sgc;sgIdx=0;sgRender();}
+  if(p){sgIdx=+p.dataset.sgi;sgRender();sg.querySelector(`[data-sgi="${sgIdx}"]`).focus();}
+  if(e.target.closest('#sgsel')){const n=SG[sgClass][sgIdx][0];sgFrom=null;closeSg();cat=null;setCat(n);}
+});
+document.addEventListener('keydown',e=>{
+  if(!sg.classList.contains('on'))return;
+  if(e.key==='Escape')closeSg();
+  if(e.key==='Tab'){const f=[...sg.querySelectorAll('button')],a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
 let tt;
 $('#grid').addEventListener('click',e=>{
   const sc=e.target.closest('[data-seecat]');
