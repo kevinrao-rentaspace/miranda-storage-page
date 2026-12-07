@@ -114,12 +114,16 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px}
 .card h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .sclass{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:#F1F2F5;color:#3A4458}
-.sdiv{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:8px}
-.sdiv:first-child{margin-top:0}
+.sgrp{grid-column:1/-1;margin-top:8px}
+.sgrp:first-child{margin-top:0}
+.sdiv{display:flex;align-items:center;gap:12px}
 .sdiv::after{content:"";flex:1;height:1px;background:var(--line)}
 .sdiv .sclass{margin:0;font-size:13px;padding:5px 12px}
 .sdiv .sdr{font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap}
-.sclass{background:#F1E9FA;color:#5B2A86}
+.svid{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:var(--mute);text-decoration:none}
+.svid:hover{color:#1D3FB8;background:#EEF2FF}
+.sdesc{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mute);max-width:820px}
+.sclass{background:rgba(47,51,57,.6);color:#fff}
 .sz{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--sub)}
 .fit{font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;background:none;border:0;padding:0;color:var(--ink);min-height:28px}
 .feat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -129,7 +133,7 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .offer button{width:24px;height:24px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;color:inherit}
 .rule{height:1px;background:#ECEDF1}
 .pr{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.plabel{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em;color:#B42420;background:#FDE7E6}
+.plabel{font-size:11.5px;font-weight:700;padding:3px 8px;border:1.5px dashed #B42420;border-radius:6px;text-transform:uppercase;letter-spacing:.04em;color:#B42420;background:#FDE7E6}
 .mlabel{font-size:12px;font-weight:600;color:var(--mute)}
 .price{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}.price small{font-size:16px;font-weight:700}
 .then{font-size:14px;font-weight:500;color:var(--mute)}
@@ -143,6 +147,10 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .seecat.less,.more[aria-expanded=true]{background:#fff;border-color:#1D3FB8}
 .more{margin:24px auto 0;padding:0 28px}
 .seecat svg,.more svg{flex:none}
+.seecat{background:#FAF6EE;border-color:#EADFC8;color:#0B1B3F}
+.seecat:hover{background:#F3EBDA;border-color:#D9C7A3}
+.seecat.less{background:#fff;border-color:#D9C7A3;color:#0B1B3F}
+.seecat.less:hover{background:#FAF6EE;border-color:#D9C7A3}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 .empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mute)}
 .band{padding:clamp(28px,4vw,56px) 0}.white{background:#fff}
@@ -194,18 +202,19 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
  .card{flex-direction:row}
  .pic{width:260px;height:auto;min-height:188px;flex:none}
- .body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 220px;grid-template-rows:auto 1fr;column-gap:32px;row-gap:12px;align-items:start;padding:22px 28px}
+ .body{display:grid;grid-template-columns:minmax(0,1fr) 210px 220px;grid-template-rows:auto 1fr;column-gap:32px;row-gap:12px;align-items:start;padding:22px 28px}
  .body>div:first-child{grid-column:1;grid-row:1}
  .body .feat{grid-column:1;grid-row:2}
  .body .rule{display:none}
  .body .pr{grid-column:2;grid-row:1/3;align-self:center;padding-left:32px;border-left:1px solid #ECEDF1}
+ .body .plabel{white-space:nowrap}
  .body .cta{grid-column:3;grid-row:1/3;align-self:center;margin:0}
  .sz{justify-content:flex-start;gap:18px}
- .seecat{width:auto;align-self:center;padding:0 28px}.seecat.gap{display:none}
+ .seecat{width:auto;align-self:flex-end;padding:0 28px}.seecat.gap{display:none}
 }
 @media(min-width:1001px) and (max-width:1279px){
  .pic{width:190px}
- .body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 180px;column-gap:22px;padding:20px 22px}
+ .body{grid-template-columns:minmax(0,1fr) 200px 180px;column-gap:22px;padding:20px 22px}
  .body .pr{padding-left:22px}
  .sz{flex-direction:column;align-items:flex-start;gap:2px}
 }
@@ -345,7 +354,6 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
     </div>
   </div>
   <div class="grid" id="grid"></div>
-  <button class="more" id="more" hidden>See more spaces <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <p class="note">Prices include GST. *Promotional price applies for the months shown, then the standard monthly rate. Availability is confirmed at reservation.</p>
 </div></section>
 
@@ -540,7 +548,10 @@ const expandable=full=>CATS.map(c=>c[0]).filter(n=>full.filter(u=>u.cat===n).len
 let sclass=null; // Small / Medium / Large filter
 const units=()=>U.filter(u=>(!ground||u.floor==='G')&&(!sclass||sizeClass(u.a)===sclass));
 const SIZERANGE={Small:'Up to 4m²',Medium:'4m² to 15.5m²',Large:'15.5m² and over'};
-const divider=s=>`<div class="sdiv" role="heading" aria-level="3"><span class="sclass ${s.toLowerCase()}">${s}</span><span class="sdr">${SIZERANGE[s]}</span></div>`;
+const SIZEDESC={Small:'Suitable for small personal belongings including suitcases. Cupboard (shown) is the size of a generous closet, walk-in wardrobe or home office.',Medium:'Equates to about the size of an average size room. Ideal for storing the contents of a one-bedroom apartment.',Large:'Ideal for a 3-4 bedroom house. Also suitable as a car space, depending on vehicle width and unit configuration.'};
+const SIZEVID={Medium:'https://vimeo.com/834643099?fl=pl&fe=cm',Large:'https://vimeo.com/834643250?fl=pl&fe=cm'};
+const infoIco='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>';
+const divider=s=>`<div class="sgrp"><div class="sdiv" role="heading" aria-level="3"><span class="sclass ${s.toLowerCase()}">${s}</span><span class="sdr">${SIZERANGE[s]}</span>${SIZEVID[s]?`<a class="svid" href="${SIZEVID[s]}" target="_blank" rel="noopener" aria-label="More about ${s} units (opens a video on Vimeo)" title="More about ${s} units">${infoIco}</a>`:''}</div><p class="sdesc">${SIZEDESC[s]}</p></div>`;
 const goUnits=()=>$('#units').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const eff=u=>u.pct?u.pp:u.std;
 // one card per size category: the cheapest unit that can be reserved now
@@ -651,11 +662,8 @@ function render(){
   const gf=ground?' · ground floor':'';
   document.querySelectorAll('[data-sclass]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sclass===sclass));
   $('#count').textContent=(!overview||focus)?`${list.length} space${list.length===1?'':'s'}${gf} · smallest first`:
-    !open.size?`One space from each size${gf} · ${full.length} spaces in total`:list.length<full.length?`${list.length} of ${full.length} spaces${gf}`:`All ${full.length} spaces${gf}`;
-  const exp=expandable(full), allOpen=exp.length>0&&exp.every(c=>open.has(c));
-  $('#more').hidden=!overview||!!focus||!exp.length;
-  $('#more').setAttribute('aria-expanded',allOpen);
-  $('#more').innerHTML=allOpen?`Show less spaces${chevUp}`:`See more spaces${chevDown}`;
+    !open.size?'':list.length<full.length?`${list.length} of ${full.length} spaces${gf}`:`All ${full.length} spaces${gf}`;
+  $('#count').hidden=!$('#count').textContent;
   $('#clear').setAttribute('aria-pressed',!cat&&!sclass);$('#gf').setAttribute('aria-pressed',ground);
   renderCats();
 }
@@ -672,12 +680,6 @@ $('#clear').addEventListener('click',()=>{cat=null;sclass=null;focus=null;open.c
 document.querySelectorAll('[data-sclass]').forEach(b=>b.addEventListener('click',()=>{
   sclass=sclass===b.dataset.sclass?null:b.dataset.sclass;cat=null;focus=null;open.clear();render();}));
 $('#gf').addEventListener('click',()=>{ground=!ground;render();});
-$('#more').addEventListener('click',()=>{
-  const exp=expandable(units());
-  if(exp.every(c=>open.has(c))){open.clear();render();goUnits();}
-  else{exp.forEach(c=>open.add(c));render();}
-  $('#more').focus();
-});
 const dlg=$('#dlg');let last=null;
 function openDlg(t,p,from){last=from;$('#dt').textContent=t;$('#dp').textContent=p;dlg.classList.add('on');$('#dclose').focus();}
 function closeDlg(){dlg.classList.remove('on');if(last)last.focus();}
