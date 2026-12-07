@@ -147,10 +147,10 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .seecat.less,.more[aria-expanded=true]{background:#fff;border-color:#1D3FB8}
 .more{margin:24px auto 0;padding:0 28px}
 .seecat svg,.more svg{flex:none}
-.seecat{background:#FAF6EE;border-color:#EADFC8;color:#0B1B3F}
-.seecat:hover{background:#F3EBDA;border-color:#D9C7A3}
-.seecat.less{background:#fff;border-color:#D9C7A3;color:#0B1B3F}
-.seecat.less:hover{background:#FAF6EE;border-color:#D9C7A3}
+.seecat{background:rgba(253,231,200,.55);border-color:#F2C88C;color:#0B1B3F}
+.seecat:hover{background:rgba(253,231,200,.9);border-color:#E0A95C}
+.seecat.less{background:#fff;border-color:#F2C88C;color:#0B1B3F}
+.seecat.less:hover{background:rgba(253,231,200,.55);border-color:#E0A95C}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 .empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mute)}
 .band{padding:clamp(28px,4vw,56px) 0}.white{background:#fff}
@@ -395,7 +395,7 @@ function card(u,extra){
   const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months`:`${u.pct}% off first month`):'';
   return `<div class="cell"><div class="tabs">${tabs.map((t,k)=>`<span class="ftab" style="background:${t[1]};color:${t[2]};z-index:${10-k}">${t[3]}${t[0]}</span>`).join('')}</div>
   <article class="card${tabs.length?' tabbed':''}"><div class="pic">${pic(u)}</div><div class="body">
-    <div><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m × ${u.w}m (L×W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
+    <div><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
     <ul class="feat"><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>      <li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li></ul>
     <div class="rule"></div>
     <div class="pr">${promo?`<span class="plabel">${per}</span>`:'<span class="mlabel">Monthly price</span>'}
