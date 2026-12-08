@@ -543,11 +543,11 @@ $('#grid').addEventListener('click',e=>{
   if(r){const u=U[r.dataset.res],t=$('#toast');t.textContent=`${u.cat} ${u.a}m² selected. Reservation isn't connected in this prototype.`;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200);}
 });
 // Grid / List layout (desktop); list is the default, the choice is remembered where storage works
-let view='list';try{if(localStorage.getItem('mirandaView')==='grid')view='grid';}catch(e){}
-function setView(v){view=v;$('#grid').classList.toggle('list',v==='list');
+let view='list';try{if(localStorage.getItem('mirandaLayout')==='grid')view='grid';}catch(e){}
+function setView(v,save){view=v;$('#grid').classList.toggle('list',v==='list');
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
-  try{localStorage.setItem('mirandaView',v);}catch(e){}}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  if(save)try{localStorage.setItem('mirandaLayout',v);}catch(e){}}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view,true)));
 setView(view);
 render();
 }
