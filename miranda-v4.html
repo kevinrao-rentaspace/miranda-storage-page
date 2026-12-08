@@ -315,6 +315,7 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
       <div class="panel sort" id="sPanel" hidden>
         <fieldset><legend>Sort by</legend>
           <label><input type="radio" name="sort" value="">Size: smallest first</label>
+          <label><input type="radio" name="sort" value="big">Size: largest first</label>
           <label><input type="radio" name="sort" value="asc">Price Low – High</label>
           <label><input type="radio" name="sort" value="desc">Price High – Low</label>
         </fieldset>
@@ -501,7 +502,7 @@ $('#carPrev').addEventListener('click',()=>carGo(-1));
 $('#carNext').addEventListener('click',()=>carGo(1));
 {let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(carUpdate);};$('#cats').addEventListener('scroll',q,{passive:true});addEventListener('resize',q);}
 function render(){
-  const full=units().filter(u=>!cat||u.cat===cat).sort(sort?(a,b)=>(sort==='asc'?1:-1)*(eff(a)-eff(b))||a.a-b.a:(a,b)=>a.a-b.a||a.std-b.std);
+  const full=units().filter(u=>!cat||u.cat===cat).sort(sort==='big'?(a,b)=>b.a-a.a||a.std-b.std:sort?(a,b)=>(sort==='asc'?1:-1)*(eff(a)-eff(b))||a.a-b.a:(a,b)=>a.a-b.a||a.std-b.std);
   const overview=!cat&&!sort, cards=[];
   if(overview){
     // one space per size; an opened size lists its other spaces straight after it
@@ -514,14 +515,14 @@ function render(){
   const list={length:cards.length};
   // a Small / Medium / Large divider starts each size group
   // a Small / Medium / Large divider starts each size group (not when sorted by price)
-  let prev='';const out=cards.map(({u,h})=>{if(sort)return h;const s=sizeClass(u.a),d=s!==prev?divider(s):'';prev=s;return d+h;});
+  let prev='';const out=cards.map(({u,h})=>{if(sort&&sort!=='big')return h;const s=sizeClass(u.a),d=s!==prev?divider(s):'';prev=s;return d+h;});
   $('#grid').innerHTML=cards.length?out.join(''):
     (cat==='Locker'?'<div class="empty">Lockers aren\'t listed online for Miranda. Call <a href="tel:0287580000">(02) 8758 0000</a> to check availability.</div>':'<div class="empty">No units match these filters. Try clearing one.</div>');
   $('#uh').textContent=cat?`${cat} units at Miranda`:focus?`${focus} spaces at Miranda`:'Available units at Miranda';
   const nf=fSize.size+fAcc.size, gf=nf?` · ${nf} filter${nf>1?'s':''}`:'';
-  const ord=sort==='asc'?'price low to high':sort==='desc'?'price high to low':'smallest first';
+  const ord=sort==='asc'?'price low to high':sort==='desc'?'price high to low':sort==='big'?'largest first':'smallest first';
   $('#fLbl').textContent=nf?`Filter (${nf})`:'Filter';$('#fBtn').classList.toggle('act',nf>0);
-  $('#sLbl').textContent=sort==='asc'?'Price: Low – High':sort==='desc'?'Price: High – Low':'Sort';$('#sBtn').classList.toggle('act',!!sort);
+  $('#sLbl').textContent=sort==='asc'?'Price: Low – High':sort==='desc'?'Price: High – Low':sort==='big'?'Size: Largest first':'Sort';$('#sBtn').classList.toggle('act',!!sort);
   document.querySelectorAll('[data-fs]').forEach(b=>b.checked=fSize.has(b.dataset.fs));
   document.querySelectorAll('[data-fa]').forEach(b=>b.checked=fAcc.has(b.dataset.fa));
   document.querySelectorAll('[name=sort]').forEach(b=>b.checked=b.value===sort);
