@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Miranda store page, v4.0: unit cards shown as a grid at every width (list view optional on desktop).
+/* Miranda store page, v4.0: list view by default on desktop, with a grid view to switch to.
    Brand navy #0B1B3F, orange #FFA600, page #F6F6F8; Montserrat as in the design. */
 :root{color-scheme:light;--bg:#F6F6F8;--ink:#0B1B3F;--sub:#3A4458;--mute:#5B6577;--line:#E4E6EB;--or:#FFA600}
 *{box-sizing:border-box;min-width:0}
@@ -284,12 +284,12 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
       <button class="chipbtn" id="gf" aria-pressed="false">Ground floor only</button>
     </div>
     <div class="view" role="group" aria-label="Layout">
-      <button type="button" data-view="grid" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="1" y="8" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/></svg>Grid</button>
-      <button type="button" data-view="list" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1.5" width="12" height="4" rx="1" fill="currentColor"/><rect x="1" y="8.5" width="12" height="4" rx="1" fill="currentColor"/></svg>List</button>
+      <button type="button" data-view="grid" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="1" y="8" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/></svg>Grid</button>
+      <button type="button" data-view="list" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1.5" width="12" height="4" rx="1" fill="currentColor"/><rect x="1" y="8.5" width="12" height="4" rx="1" fill="currentColor"/></svg>List</button>
     </div>
     </div>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid list" id="grid"></div>
   <p class="note">Prices include GST. *Promotional price applies for the months shown, then the standard monthly rate. Availability is confirmed at reservation.</p>
 </div></section>
 
@@ -542,8 +542,8 @@ $('#grid').addEventListener('click',e=>{
   if(o){const x=OFFER[o.dataset.off];openDlg(x[0],x[1],o);}
   if(r){const u=U[r.dataset.res],t=$('#toast');t.textContent=`${u.cat} ${u.a}m² selected. Reservation isn't connected in this prototype.`;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200);}
 });
-// Grid / List layout (desktop); grid is the default, the choice is remembered where storage works
-let view='grid';try{if(localStorage.getItem('mirandaView')==='list')view='list';}catch(e){}
+// Grid / List layout (desktop); list is the default, the choice is remembered where storage works
+let view='list';try{if(localStorage.getItem('mirandaView')==='grid')view='grid';}catch(e){}
 function setView(v){view=v;$('#grid').classList.toggle('list',v==='list');
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
   try{localStorage.setItem('mirandaView',v);}catch(e){}}
