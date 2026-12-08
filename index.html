@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miranda Storage – v3.0 cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Miranda store page rebuilt around the 2027 draft v3.0 unit card grid.
+   Brand navy #0B1B3F, orange #FFA600, page #F6F6F8; Montserrat as in the design. */
+:root{color-scheme:light;--bg:#F6F6F8;--ink:#0B1B3F;--sub:#3A4458;--mute:#5B6577;--line:#E4E6EB;--or:#FFA600}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:#B35900}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.promo{background:#FDDAA9;text-align:center;font-weight:700;padding:7px 16px;font-size:15px}
+header.top{background:#fff;box-shadow:0 8px 20px -14px rgba(11,27,63,.25);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;border:3px solid var(--ink);padding:6px 10px 4px}
+.logo b{font-size:20px;font-weight:800;color:var(--ink)}.logo span{font-size:9px;font-weight:700;color:#B35900;letter-spacing:.12em;margin-top:3px}
+nav.main{display:flex;gap:22px;flex:1;flex-wrap:wrap;font-weight:700;font-size:15px}
+nav.main a{text-decoration:none;color:var(--sub)}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.pill.go{background:var(--or);border-color:var(--or)}
+.crumbs{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;padding-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--mute);text-decoration:none}
+.storeh{margin:14px 0 18px}
+.store{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.58fr) minmax(0,1.35fr) minmax(0,1.55fr);grid-template-rows:160px 160px;grid-template-areas:"big sm1 info map" "big sm2 info map";gap:16px;padding:0 0 18px}
+.ph,.map{border-radius:6px;overflow:hidden;position:relative;background:#E9EBEE}
+.ph svg,.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.big{grid-area:big}.sm1{grid-area:sm1}.sm2{grid-area:sm2}.map{grid-area:map}
+.info{grid-area:info;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:6px 4px}
+.info .addr{font-size:clamp(18px,1.7vw,22px);font-weight:800;color:var(--ink);margin:0;line-height:1.25}
+.callbtn{display:flex;align-items:center;gap:12px;background:var(--or);color:#000;text-decoration:none;border-radius:8px;padding:10px 18px 10px 12px;box-shadow:0 4px 12px -4px rgba(255,166,0,.6);margin-top:6px;min-height:52px}
+.callbtn:hover{background:#F59B00;color:#000}
+.callbtn .ico{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center}
+.callbtn b{display:block;font-size:15.5px;font-weight:800;line-height:1.2}.callbtn small{display:block;font-size:14px;font-weight:700;white-space:nowrap}
+.storeline{margin:0;font-size:13.5px;color:var(--sub)}
+.today{font-size:15px;text-transform:uppercase;letter-spacing:.03em;margin:8px 0 0}
+.todayl{margin:0;font-size:14.5px;color:var(--sub);line-height:1.6}
+.allh{font-weight:800;font-size:14.5px;text-transform:uppercase;text-underline-offset:3px;min-height:28px}
+.mapbtn{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 1px 4px rgba(11,27,63,.25)}
+.store+.ticks{margin-bottom:28px}
+@media(max-width:1100px){.store{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:150px 150px auto;grid-template-areas:"big big big sm1" "big big big sm2" "info info map map"}.map{min-height:280px}}
+@media(max-width:700px){.store{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:220px 110px auto 240px;grid-template-areas:"big big" "sm1 sm2" "info info" "map map";gap:10px}}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:6px 0 10px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.addr{font-size:18px;font-weight:700;color:var(--sub);margin:0 0 10px}
+.stars{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}.stars svg{color:var(--or)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.fact b{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.ticks li{font-size:13.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.ticks li::before{content:"✓ ";color:#0E6B3B;font-weight:800}
+.scene{border-radius:18px;overflow:hidden;background:linear-gradient(#FCE9C8,#F3EFEA);min-height:320px;position:relative}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+/* size-category filter */
+.sizes{padding:8px 0 36px}
+.sizes .sub{margin:0 0 16px;color:var(--mute);font-size:15px}
+/* carousel: a part of the next card peeks in to show it scrolls */
+.sizehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+.sizehead .sub{margin:0}
+.carnav{display:flex;gap:8px;flex:none}
+.carnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.carnav button:hover:not(:disabled){border-color:var(--ink)}
+.carnav button:disabled{opacity:.35;cursor:default}
+.cats{--peek:4.3;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--peek) - 1) * 16px) / var(--peek));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:2px 2px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cats::-webkit-scrollbar{display:none}
+@media(pointer:fine){.cats{cursor:grab}}
+.cats.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.cats>*{scroll-snap-align:start}
+@media(prefers-reduced-motion:no-preference){.cats{scroll-behavior:smooth}}
+.cardots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.cardots span{width:7px;height:7px;border-radius:50%;background:#D5D8DE;transition:background .2s,width .2s}
+.cardots span.on{background:var(--ink);width:20px;border-radius:4px}
+.cat{position:relative;background:#fff;border:1px solid #E7E1D8;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.cat:hover{box-shadow:0 8px 20px -12px rgba(11,27,63,.3)}
+.cat.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.cat .cpic{height:110px;background:#F3EFEA;display:flex}.cat .cpic svg{width:100%;height:100%}
+.cat .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cat h3{margin:0;font-size:17px;font-weight:800}
+.cat .rng{font-size:13px;font-weight:700;color:#B35900}
+.cat p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--sub)}
+.cat .meta{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.cat .meta.none{color:var(--mute);font-weight:600}
+.catpick{all:unset;cursor:pointer}.catpick::after{content:"";position:absolute;inset:0;border-radius:14px}
+.catpick:focus-visible::after{outline:3px solid #1D4ED8;outline-offset:-3px}
+.sg{position:absolute;top:80px;right:10px;z-index:2;display:flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;border:0;background:#fff;color:var(--ink);font-size:12px;font-weight:700;box-shadow:0 1px 3px rgba(11,27,63,.2)}
+.sg::before{content:"";position:absolute;inset:-8px}
+.more-cat{background:#fff;border:1px solid #E7E1D8;border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;gap:10px}
+.more-cat .eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B35900}
+.more-cat h3{margin:0;font-size:19px;font-weight:800}.more-cat p{margin:0;font-size:13.5px;color:var(--sub)}
+.more-cat .cta{height:48px;margin-top:6px}.more-cat .cta+.cta{margin-top:0}
+.cta.ghost{background:#fff;border:2px solid var(--ink)}
+/* unit grid – 2027 draft v3.0 */
+.units{background:var(--bg);border-top:1px solid var(--line);padding:36px 0 48px}
+.uhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chipbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px}
+.chipbtn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.cell{display:flex;flex-direction:column}
+.tabs{display:flex;align-items:flex-end;height:32px}
+.ftab{position:relative;display:flex;align-items:center;gap:6px;height:30px;padding:0 16px;border-radius:10px 10px 0 0;font-weight:800;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;font-size:11.5px}
+.ftab+.ftab{margin-left:4px}
+.card{flex:1;background:#fff;overflow:hidden;display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(11,27,63,.04)}
+.card.tabbed{border-top-left-radius:0}
+.pic{height:200px;background:#F3EFEA;display:flex;align-items:flex-end;justify-content:center}
+.pic svg{width:100%;height:100%}
+.body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px}
+.card h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.sclass{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:#F1F2F5;color:#3A4458}
+.sgrp{grid-column:1/-1;margin-top:8px}
+.sgrp:first-child{margin-top:0}
+.sdiv{display:flex;align-items:center;gap:12px}
+.sdiv::after{content:"";flex:1;height:1px;background:var(--line)}
+.sdiv .sclass{margin:0;font-size:13px;padding:5px 12px}
+.sdiv .sdr{font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.svid{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:var(--mute);text-decoration:none}
+.svid:hover{color:#1D3FB8;background:#EEF2FF}
+.sdesc{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mute);max-width:820px}
+.sclass{background:rgba(47,51,57,.6);color:#fff}
+.sz{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--sub)}
+.fit{font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;background:none;border:0;padding:0;color:var(--ink);min-height:28px}
+.feat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.feat li{font-size:12.5px;font-weight:600;color:var(--sub);background:#F1F2F5;border-radius:6px;padding:5px 10px}
+.feat li.offer{display:flex;align-items:center;gap:2px;font-weight:700;padding:0 0 0 8px}
+.offer.truck{color:#0E6B3B;background:#DDF5E7}.offer.mf{color:#8A4500;background:#FFF3DD}
+.offer button{width:24px;height:24px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;color:inherit}
+.rule{height:1px;background:#ECEDF1}
+.pr{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.plabel{font-size:11.5px;font-weight:700;padding:3px 8px;border:1.5px dashed #B42420;border-radius:6px;text-transform:uppercase;letter-spacing:.04em;color:#B42420;background:#FDE7E6}
+.mlabel{font-size:12px;font-weight:600;color:var(--mute)}
+.price{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}.price small{font-size:16px;font-weight:700}
+.then{font-size:14px;font-weight:500;color:var(--mute)}
+.save{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:#0E6B3B}
+.cta{margin-top:auto;display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;background:var(--or);color:var(--ink);font-size:16px;font-weight:700;border:0;width:100%}
+.cta:hover{background:#F59B00}
+.cta.wait{background:#fff;border:2px solid var(--ink)}
+.seecat,.more{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;border:1.5px solid #C7D4FB;background:#EEF2FF;color:#1D3FB8;font-size:14.5px;font-weight:700}
+.seecat:hover,.more:hover{background:#E0E7FF;border-color:#1D3FB8}
+.seecat{margin-top:10px;width:100%}.seecat.gap{visibility:hidden}
+.seecat.less,.more[aria-expanded=true]{background:#fff;border-color:#1D3FB8}
+.more{margin:24px auto 0;padding:0 28px}
+.seecat svg,.more svg{flex:none}
+.seecat{background:rgba(253,231,200,.55);border-color:#F2C88C;color:#0B1B3F}
+.seecat:hover{background:rgba(253,231,200,.9);border-color:#E0A95C}
+.seecat.less{background:#fff;border-color:#F2C88C;color:#0B1B3F}
+.seecat.less:hover{background:rgba(253,231,200,.55);border-color:#E0A95C}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mute)}
+.band{padding:clamp(28px,4vw,56px) 0}.white{background:#fff}
+.near{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:14px}
+.ncard{scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.ncard b{font-size:18px}.ncard .tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#F1F2F5}
+.ncard .tag.good{background:#DCFCE7;color:#166534}
+.prose{max-width:70ch;color:var(--sub)}.prose h2{color:var(--ink)}.prose h3{color:var(--ink);font-size:20px;margin:24px 0 6px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.fgrid div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--sub)}.fgrid b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.subs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:12px}
+.hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.hours h3{font-size:16px;margin:0 0 8px}.hours p{margin:0;font-size:14px;color:var(--sub)}
+details{background:#fff;border-radius:12px;margin-bottom:10px;border:1px solid var(--line)}
+summary{padding:14px 16px;font-weight:700;cursor:pointer;min-height:44px}details p{margin:0;padding:0 16px 16px;color:var(--sub)}
+footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr);background:#3D4148;font-size:15px}
+.fside{background:#F1F1F1;color:var(--ink);padding:44px 24px 36px;display:flex;flex-direction:column;gap:18px}
+.flogo{display:inline-flex;flex-direction:column;align-self:flex-start;text-decoration:none;border:1px solid #2B2F35}
+.flogo .t{background:#3D4148;color:#fff;font-weight:800;font-size:20px;padding:6px 12px;letter-spacing:-.01em}
+.flogo .t i{font-style:normal;background:var(--or);color:#3D4148;padding:0 3px;margin:0 3px}
+.flogo .b{background:var(--or);color:#fff;font-weight:600;font-size:17px;padding:6px 12px;letter-spacing:.04em}
+.fside p{margin:0;font-size:15px;font-weight:500;line-height:1.75;color:#2B2F35}
+.feyebrow{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.social{display:flex;gap:8px;flex-wrap:wrap;margin-top:-6px}
+.social a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#3D4148;border-radius:8px}
+.social a:hover{background:#E2E3E6;color:#000}
+.ssaa{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:10px}
+.ssaa .mark{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.15;color:#1E2B5C}.ssaa .mark b{font-weight:700}
+.fmain{padding:44px clamp(20px,3.5vw,64px) 22px;color:#fff;display:flex;flex-direction:column;gap:40px}
+.fcols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px}
+.fcols h2{font-size:15px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--or);margin:0 0 26px}
+.fcols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.fcols a{color:#fff;font-weight:700;text-decoration:none;line-height:1.15;display:inline-block;padding:2px 0}
+.fcols a:hover{color:var(--or)}
+.fcols .st{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#fff;opacity:.9;margin:10px 0 2px}.fcols .st:first-child{margin-top:0}
+.flegal{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.flegal nav{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}.flegal nav span{opacity:.5}
+.flegal a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}.flegal a:hover{color:var(--or)}
+@media(max-width:1200px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){footer.site{grid-template-columns:minmax(0,1fr)}.fmain{order:-1}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.ssaa{margin-top:0}}
+.dlg{position:fixed;inset:0;background:rgba(11,27,63,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.dlg.on{display:flex}.dlg>div{background:#fff;border-radius:16px;padding:24px;max-width:440px;width:100%}
+.dlg>div{max-height:85vh;overflow:auto}
+.dlg h3{margin:0 0 8px}.dlg p{margin:0 0 14px;color:var(--sub);font-size:15px;white-space:pre-line}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:60;max-width:90vw}
+@media(max-width:1000px){.cats{--peek:3.3}}
+@media(max-width:700px){.cats{--peek:1.7;gap:12px;grid-auto-columns:calc((100% - (var(--peek) - 1) * 12px) / var(--peek))}.carnav{display:none}.cat .cpic{height:96px}.sg{top:66px;right:8px}.cat .cb{padding:12px 14px 14px}.cat h3{font-size:16px}.cat p{font-size:13px}}
+/* desktop: each unit is one wide card, picture left, details, price, then the button on the right */
+@media(min-width:1001px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .card{flex-direction:row}
+ .pic{width:260px;height:auto;min-height:188px;flex:none}
+ .body{display:grid;grid-template-columns:minmax(0,1fr) 210px 220px;grid-template-rows:auto 1fr;column-gap:32px;row-gap:12px;align-items:start;padding:22px 28px}
+ .body>div:first-child{grid-column:1;grid-row:1}
+ .body .feat{grid-column:1;grid-row:2}
+ .body .rule{display:none}
+ .body .pr{grid-column:2;grid-row:1/3;align-self:center;padding-left:32px;border-left:1px solid #ECEDF1}
+ .body .plabel{white-space:nowrap}
+ .body .cta{grid-column:3;grid-row:1/3;align-self:center;margin:0}
+ .sz{justify-content:flex-start;gap:18px}
+ .seecat{width:auto;align-self:flex-end;padding:0 28px}.seecat.gap{display:none}
+}
+@media(min-width:1001px) and (max-width:1279px){
+ .pic{width:190px}
+ .body{grid-template-columns:minmax(0,1fr) 200px 180px;column-gap:22px;padding:20px 22px}
+ .body .pr{padding-left:22px}
+ .sz{flex-direction:column;align-items:flex-start;gap:2px}
+}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}nav.main{display:none}}
+@media(max-width:760px){.hours{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}.tabs{height:30px}.ftab{font-size:11px;padding:0 12px}
+ .card{border-radius:14px}.pic{height:150px}.body{padding:16px;gap:10px}.card h3{font-size:18px}.sz{flex-direction:column;align-items:flex-start;gap:0;font-size:13px}
+ .feat li{font-size:11.5px;padding:4px 8px}.price{font-size:30px}.price small{font-size:14px}.cta{height:48px}.facts{grid-template-columns:minmax(0,1fr)}.top .pill:not(.go){display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
+main{padding-top:32px}
+.shd{display:flex;align-items:center;gap:12px}
+button.svid{border:0;background:none;padding:0;cursor:pointer}
+.sgdlg{position:fixed;inset:0;background:rgba(11,27,63,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.sgdlg.on{display:flex}
+.sgbox{background:#fff;border-radius:16px;padding:20px 24px 24px;width:100%;max-width:540px;max-height:92vh;overflow:auto;text-align:center}
+.sghead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;text-align:left}
+.sghead h2{margin:0;font-size:22px;font-weight:800;color:#0B1B3F}
+.sgx{border:0;background:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#0B1B3F;cursor:pointer;border-radius:50%;margin-right:-8px}
+.sgx:hover{background:#F1F2F5}
+.sgtabs,.sgpills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.sgtabs button,.sgpills button{font:inherit;font-weight:700;font-size:14px;height:36px;padding:0 18px;border-radius:999px;border:1.5px solid #E5E7EB;background:#fff;color:#3A3F47;cursor:pointer}
+.sgpills button{height:38px;font-size:14px}
+.sgtabs button[aria-pressed=true],.sgpills button[aria-pressed=true]{background:#3A3F47;border-color:#3A3F47;color:#fff}
+.sgimg{margin:16px auto 18px;width:100%;max-width:440px;aspect-ratio:2/1;border-radius:4px;background:linear-gradient(#F4F1EC,#EAE5DD);display:flex;align-items:flex-end;overflow:hidden}
+.sgimg svg{width:100%;height:auto}
+.sgcmp{margin:0 0 10px;font-size:14.5px;font-weight:700;color:#0B1B3F}
+.sgname{margin:18px 0 6px;font-size:17px;color:#0B1B3F}.sgname b{font-weight:800}
+.sgdesc{margin:0 auto 18px;font-size:14.5px;line-height:1.6;color:var(--sub);max-width:470px}
+.sgsel{font:inherit;font-weight:700;font-size:14.5px;height:44px;padding:0 34px;border:0;border-radius:999px;background:#FFA600;color:#0B1B3F;cursor:pointer}
+.sgsel:hover{background:#F29A00}
+</style>
+</head>
+<body>
+
+<main id="top">
+<div class="wrap">
+  <section class="sizes" aria-labelledby="sizesh" aria-roledescription="carousel">
+    <div class="sizehead">
+      <div><h2 id="sizesh">Choose a unit size</h2>
+      <p class="sub">Pick a size to see its units and prices at Miranda.</p></div>
+      <div class="carnav">
+        <button type="button" id="carPrev" aria-label="Previous sizes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" id="carNext" aria-label="Next sizes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="cardots" id="cardots" aria-hidden="true"></div>
+  </section>
+</div>
+
+<section class="units" id="units"><div class="wrap">
+  <div class="uhead">
+    <div><h2 id="uh">Available units at Miranda</h2><div class="mlabel" id="count"></div></div>
+    <div class="filters" role="group" aria-label="Filter units">
+      <button class="chipbtn" id="clear" aria-pressed="true">All sizes</button>
+      <button class="chipbtn" data-sclass="Small" aria-pressed="false">Small</button>
+      <button class="chipbtn" data-sclass="Medium" aria-pressed="false">Medium</button>
+      <button class="chipbtn" data-sclass="Large" aria-pressed="false">Large</button>
+      <button class="chipbtn" id="gf" aria-pressed="false">Ground floor only</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Prices include GST. *Promotional price applies for the months shown, then the standard monthly rate. Availability is confirmed at reservation.</p>
+</div></section>
+
+
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div><h3 id="dt"></h3><p id="dp"></p><button class="cta" id="dclose" style="height:44px">Got it</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="sgdlg" id="sg" role="dialog" aria-modal="true" aria-labelledby="sgt"><div class="sgbox">
+  <div class="sghead"><h2 id="sgt">Storage Size Guide</h2><button type="button" class="sgx" id="sgx" aria-label="Close size guide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="sgtabs" role="group" aria-label="Size class">
+    <button type="button" data-sgc="Small">Small</button><button type="button" data-sgc="Medium">Medium</button><button type="button" data-sgc="Large">Large</button>
+  </div>
+  <div class="sgimg" id="sgimg"></div>
+  <p class="sgcmp" id="sgcmp"></p>
+  <div class="sgpills" id="sgpills" role="group" aria-labelledby="sgcmp"></div>
+  <p class="sgname" id="sgname" aria-live="polite"></p>
+  <p class="sgdesc" id="sgdesc"></p>
+  <button type="button" class="sgsel" id="sgsel">Select this unit category</button>
+</div></div>
+
+<script>
+{
+const FIT={'Locker':'Suitable for small personal belongings, including suitcases, a few boxes and sports gear. Popular with students between semesters.','Cupboard':'The size of a generous closet or walk-in wardrobe. A guide only: a bike, skis or camping gear, a bookshelf, bedside tables and around 15–20 boxes.',
+'Quarter Garage':'About the size of an average room, ideal for a one-bedroom apartment. A guide only: a queen bed, 3-seat sofa, TV and unit, fridge, washing machine and around 20 boxes.',
+'Half Garage':'Generally fits the contents of a 2-bedroom home. A guide only: a queen and a single bed, lounge suite, dining table with 4 chairs, fridge, washer and dryer, plus around 20 boxes.',
+'3/4 Garage':'Comfortably stores a 2–3 bedroom apartment. A guide only: three beds, two wardrobes, an 8-seat dining setting, major appliances, plus around 30 boxes.',
+'Single Garage':'Ideal for a 3+ bedroom house. A guide only: beds, wardrobes, lounge and dining furniture, appliances, plus outdoor setting, BBQ, bikes and gym gear.',
+'Oversized Garage':'About one and a half garages, for a 4–5 bedroom house with room for outdoor furniture, garden tools and 40+ boxes.'};
+const OFFER={truck:['Free truck & driver','Covers pick-ups within 10 km of the store, first come, first served. Terms apply.'],
+mf:['Free move-in help','A free truck and driver is available Monday to Friday for this unit size. Covers pick-ups within 10 km of the store, first come, first served. Terms apply.']};
+// [name, area range, blurb, representative m² for the drawing]
+const CATS=[['Locker','~1m²','Suitable for small personal belongings including suitcases.',1],
+['Cupboard','2–4m²','The size of a generous closet, walk-in wardrobe or home office.',3],
+['Quarter Garage','4–7.5m²','About the size of an average room. Ideal for the contents of a one-bedroom apartment.',5.5],
+['Half Garage','7.5–10m²','Generally fits the contents of a 2-bedroom home or apartment.',9],
+['3/4 Garage','10.5–15m²','Comfortably stores the contents of a 2–3 bedroom apartment.',13],
+['Single Garage','15.5–20m²','Ideal for a 3+ bedroom house.',18],
+['Oversized Garage','18–27m²','About one and a half garages. Holds the contents of a 4–5 bedroom house.',24]];
+// [category, length, width, area, floor L|G, standard $/mo, promo %, promo months, promo $/mo, save up to, units left (0 = call), offer, popular]
+const U=[
+['Cupboard',1.5,1.5,2.25,'L',142,0,0,0,0,0,'mf'],
+['Cupboard',2.1,1.5,3.15,'L',170,10,2,153,34,3,'mf'],
+['Quarter Garage',3,1.5,4.5,'L',240,50,2,120,240,4,'truck',1],
+['Quarter Garage',3.5,1.5,5.25,'L',280,25,2,210,140,2,'truck'],
+['Quarter Garage',4,1.5,6,'L',283,25,2,212,142,2,'truck'],
+['Quarter Garage',4.3,1.5,6.45,'L',286,25,2,214,144,3,'truck'],
+['Quarter Garage',4.8,1.5,7.2,'L',289,25,2,217,144,4,'truck'],
+['Quarter Garage',4.3,1.5,6.45,'G',338,25,2,254,168,1,'truck'],
+['Half Garage',1.9,4.5,8.6,'L',339,50,2,170,338,1,'truck'],
+['Half Garage',3,3,9,'L',341,50,2,170,342,5,'truck',1],
+['Half Garage',3.3,3,9.9,'L',364,50,2,182,364,2,'truck'],
+['Half Garage',4.6,1.9,8.7,'G',370,50,2,185,370,12,'truck'],
+['Half Garage',3,3,9,'G',400,50,2,200,400,2,'truck'],
+['3/4 Garage',2.3,4.5,10.35,'G',454,0,0,0,0,1,'truck'],
+['3/4 Garage',4.5,3,13.5,'L',456,0,0,0,0,1,'truck'],
+['3/4 Garage',4.8,3,14.4,'L',477,20,2,382,190,1,'truck'],
+['3/4 Garage',4,3.1,12.4,'L',523,50,2,262,522,2,'truck'],
+['Single Garage',6,3,18,'G',718,10,2,646,144,2,'truck'],
+['Oversized Garage',6,3.5,21,'L',943,50,1,472,471,1,'truck'],
+['Oversized Garage',5,4.8,24,'L',1054,50,1,527,527,1,'truck']
+].map((r,i)=>({i,cat:r[0],l:r[1],w:r[2],a:r[3],floor:r[4],std:r[5],pct:r[6],mo:r[7],pp:r[8],save:r[9],left:r[10],offer:r[11],pop:!!r[12]}));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat=null, ground=false;
+const open=new Set(); // sizes expanded in the one-per-size view
+let focus=null; // size opened from its own card: other sizes are hidden until Show less
+const expandable=full=>CATS.map(c=>c[0]).filter(n=>full.filter(u=>u.cat===n).length>1);
+let sclass=null; // Small / Medium / Large filter
+const units=()=>U.filter(u=>(!ground||u.floor==='G')&&(!sclass||sizeClass(u.a)===sclass));
+const SIZERANGE={Small:'Up to 4m²',Medium:'4m² to 15.5m²',Large:'15.5m² and over'};
+const SIZEDESC={Small:'Suitable for small personal belongings including suitcases. Cupboard (shown) is the size of a generous closet, walk-in wardrobe or home office.',Medium:'Equates to about the size of an average size room. Ideal for storing the contents of a one-bedroom apartment.',Large:'Ideal for a 3-4 bedroom house. Also suitable as a car space, depending on vehicle width and unit configuration.'};
+const infoIco='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>';
+const divider=s=>`<div class="sgrp"><div class="sdiv"><span class="shd" role="heading" aria-level="3"><span class="sclass ${s.toLowerCase()}">${s}</span><span class="sdr">${SIZERANGE[s]}</span></span><button type="button" class="svid" data-sg="${s}" aria-label="${s} size guide" title="${s} size guide">${infoIco}</button></div><p class="sdesc">${SIZEDESC[s]}</p></div>`;
+// Size guide overlay: Small / Medium / Large tabs, then the sizes in that class to compare
+const SG={Small:[['Locker','Up to 1.5m²'],['Cupboard','1.5m² - 4m²']],
+  Medium:[['Quarter Garage','4m² - 7.5m²'],['Half Garage','7.5m² - 10m²'],['3/4 Garage','10.5m² - 15m²']],
+  Large:[['Single Garage','15.5m² - 20m²'],['Oversized Garage','18m² - 27m²']]};
+let sgClass='Small',sgIdx=0,sgFrom=null;
+const goUnits=()=>$('#units').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const eff=u=>u.pct?u.pp:u.std;
+// one card per size category: the cheapest unit that can be reserved now
+function onePerCat(list){
+  return CATS.map(c=>{const us=list.filter(u=>u.cat===c[0]);if(!us.length)return null;
+    const ok=us.filter(u=>u.left);return (ok.length?ok:us).reduce((b,u)=>eff(u)<eff(b)?u:b);}).filter(Boolean);
+}
+const info='<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const tag='<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.6 1.5H14.5V7.4L7.4 14.5 1.5 8.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="11.2" cy="4.8" r="1.2" fill="currentColor"/></svg>';
+const star='<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg>';
+const thumb='<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 7h2.6v7.5H1.5zM5.4 14.5V7.2l3-5.2c.9 0 1.6.8 1.4 1.7L9.3 6.3h4.1c.9 0 1.5.8 1.3 1.7l-1.2 5.3c-.2.7-.8 1.2-1.5 1.2z" fill="currentColor"/></svg>';
+// drawn unit: roller door grows with the unit's floor area
+function pic(u){
+  const dw=Math.round(Math.min(250,70+Math.sqrt(u.a)*36)), dh=Math.round(Math.min(150,60+u.a*3.6)), x=(400-dw)/2, y=186-dh;
+  let slats='';for(let s=y+12;s<182;s+=11)slats+=`M${x+5} ${s}h${dw-10}`;
+  return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <rect x="0" y="186" width="400" height="14" fill="#E2DCD2"/><rect x="${x-14}" y="${y-18}" width="${dw+28}" height="${dh+18}" fill="#3D4148"/>
+  <rect x="${x-14}" y="${y-18}" width="${dw+28}" height="8" fill="#FFA600"/><rect x="${x}" y="${y}" width="${dw}" height="${dh}" fill="#FFA600"/>
+  <path d="${slats}" stroke="#C77F00" stroke-width="2"/><rect x="${x+dw/2-12}" y="176" width="24" height="5" rx="2" fill="#3D4148"/></svg>`;
+}
+const chev='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const chevDown='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const chevUp='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5L6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+// x: {n: other spaces in this size, open} in the one-per-size view; null = no button row
+function seeBtn(u,x){
+  if(!x)return '';
+  if(!x.n)return '<span class="seecat gap" aria-hidden="true"></span>';
+  return `<button class="seecat${x.open?' less':''}" type="button" data-seecat="${esc(u.cat)}" aria-expanded="${x.open}">${x.open?`Show less ${esc(u.cat)} spaces${chevUp}`:`Show more ${esc(u.cat)} spaces${chevDown}`}</button>`;
+}
+// Small: up to 4m², Medium: over 4m² to under 15.5m², Large: 15.5m² and over
+const sizeClass=a=>a<=4?'Small':a<15.5?'Medium':'Large';
+function card(u,extra){
+  const tabs=[];
+  if(u.left&&u.pct>=50)tabs.push(['Store special','#FFA600','#0B1B3F',star]);
+  else if(u.pop)tabs.push(['Most popular','#1D4ED8','#fff',thumb]);
+  if(u.left===0)tabs.push(['Call for availability','#6B7280','#fff','']);
+  else if(u.left<=3)tabs.push([`Only ${u.left} left`,'rgb(240 253 244)','rgb(22 101 52)','']);
+  const o=OFFER[u.offer], promo=u.pct>0;
+  const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months`:`${u.pct}% off first month`):'';
+  return `<div class="cell"><div class="tabs">${tabs.map((t,k)=>`<span class="ftab" style="background:${t[1]};color:${t[2]};z-index:${10-k}">${t[3]}${t[0]}</span>`).join('')}</div>
+  <article class="card${tabs.length?' tabbed':''}"><div class="pic">${pic(u)}</div><div class="body">
+    <div><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
+    <ul class="feat"><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>      <li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li></ul>
+    <div class="rule"></div>
+    <div class="pr">${promo?`<span class="plabel">${per}</span>`:'<span class="mlabel">Monthly price</span>'}
+      <span class="price">$${promo?u.pp:u.std}<small>${promo?'/mo*':'/mo'}</small></span>
+      ${promo?`<span class="then">then $${u.std}/mo</span><span class="save">${tag}Save up to $${u.save}</span>`:''}</div>
+    ${u.left?`<button class="cta" data-res="${u.i}">Reserve for free</button>`:`<a class="cta wait" href="tel:0287580000">Call (02) 8758 0000</a>`}
+  </div></article>${seeBtn(u,extra)}</div>`;
+}
+function catPic(c){
+  if(c[0]!=='Locker')return pic({a:c[3]});
+  let d='';for(let r=0;r<2;r++)for(let k=0;k<5;k++)d+=`<rect x="${92+k*44}" y="${92+r*48}" width="40" height="44" rx="2" fill="#FFA600"/><rect x="${118+k*44}" y="${100+r*48}" width="8" height="6" fill="#3D4148"/>`;
+  return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="0" y="186" width="400" height="14" fill="#E2DCD2"/><rect x="86" y="86" width="228" height="100" fill="#E9EBEE"/>${d}</svg>`;
+}
+function renderCats(){
+  $('#cats').innerHTML=CATS.map((c,k)=>{
+    const us=U.filter(u=>u.cat===c[0]), from=us.length?Math.min(...us.map(u=>u.pct?u.pp:u.std)):0;
+    return `<div class="cat${cat===c[0]?' on':''}"><div class="cpic">${catPic(c)}</div>
+      <button class="sg" type="button" data-sg="${k}" aria-label="Size guide: ${esc(c[0])}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M6 1h3v3M9 1L5.5 4.5M4 9H1V6M1 9l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Size guide</button>
+      <div class="cb"><h3><button class="catpick" type="button" data-cat="${k}" aria-pressed="${cat===c[0]}">${esc(c[0])}</button></h3>
+      <span class="rng">${c[1]}</span><p>${esc(c[2])}</p>
+      <span class="meta${us.length?'':' none'}">${us.length?`From $${from}/mo`:'Ask in store'}</span></div></div>`;}).join('')+
+    `<div class="more-cat"><span class="eyebrow">Size and price guides</span><h3>Want more detail?</h3><p>See what fits in each size, and what each one costs.</p>
+      <button class="cta" type="button" id="sgAll">Size guide</button><a class="cta ghost" href="#units" id="pgAll">Price guide</a></div>`;
+  carUpdate();
+}
+// size carousel: arrows page by the cards in view, dots show the page
+function carStep(){const c=$('#cats'),f=c.firstElementChild,s=c.children[1];return f&&s?s.offsetLeft-f.offsetLeft:c.clientWidth;}
+function carUpdate(){
+  const c=$('#cats'),max=c.scrollWidth-c.clientWidth;
+  $('#carPrev').disabled=c.scrollLeft<=2;$('#carNext').disabled=c.scrollLeft>=max-2;
+  const pages=Math.max(1,Math.ceil(c.scrollWidth/c.clientWidth-.05)),pg=max>0?Math.round(c.scrollLeft/max*(pages-1)):0;
+  $('#cardots').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<span class="${i===pg?'on':''}"></span>`).join(''):'';
+}
+function carGo(dir){const c=$('#cats'),step=carStep(),n=Math.max(1,Math.floor((c.clientWidth+16)/step));c.scrollBy({left:dir*n*step});}
+// mouse drag to swipe (touch and trackpads already swipe natively)
+{const c=$('#cats');let down=false,x0=0,s0=0,moved=false;
+ c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=c.scrollLeft;});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;
+   if(!moved&&Math.abs(dx)>5){moved=true;c.classList.add('dragging');}
+   if(moved){c.scrollLeft=s0-dx;e.preventDefault();}});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;if(!moved)return;
+   const step=carStep(),target=Math.round(c.scrollLeft/step)*step;c.classList.remove('dragging');c.scrollTo({left:target});});
+ // a drag shouldn't count as a click on the card under the pointer
+ c.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+ c.addEventListener('dragstart',e=>e.preventDefault());}
+$('#carPrev').addEventListener('click',()=>carGo(-1));
+$('#carNext').addEventListener('click',()=>carGo(1));
+{let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(carUpdate);};$('#cats').addEventListener('scroll',q,{passive:true});addEventListener('resize',q);}
+function render(){
+  const full=units().filter(u=>!cat||u.cat===cat).sort((a,b)=>a.a-b.a||a.std-b.std);
+  const overview=!cat, cards=[];
+  if(overview){
+    // one space per size; an opened size lists its other spaces straight after it
+    onePerCat(full).filter(r=>!focus||r.cat===focus).forEach(r=>{
+      const rest=full.filter(x=>x.cat===r.cat&&x!==r), isOpen=open.has(r.cat)&&rest.length>0;
+      cards.push({u:r,h:card(r,{n:rest.length,open:isOpen})});
+      if(isOpen)rest.forEach(x=>cards.push({u:x,h:card(x,{n:0})}));
+    });
+  }else full.forEach(u=>cards.push({u,h:card(u,null)}));
+  const list={length:cards.length};
+  // a Small / Medium / Large divider starts each size group
+  let prev='';const out=cards.map(({u,h})=>{const s=sizeClass(u.a),d=s!==prev?divider(s):'';prev=s;return d+h;});
+  $('#grid').innerHTML=cards.length?out.join(''):
+    (cat==='Locker'?'<div class="empty">Lockers aren\'t listed online for Miranda. Call <a href="tel:0287580000">(02) 8758 0000</a> to check availability.</div>':'<div class="empty">No units match this filter. Try another size.</div>');
+  $('#uh').textContent=cat?`${cat} units at Miranda`:focus?`${focus} spaces at Miranda`:sclass?`${sclass} units at Miranda`:'Available units at Miranda';
+  const gf=ground?' · ground floor':'';
+  document.querySelectorAll('[data-sclass]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sclass===sclass));
+  $('#count').textContent=(!overview||focus)?`${list.length} space${list.length===1?'':'s'}${gf} · smallest first`:
+    !open.size?'':list.length<full.length?`${list.length} of ${full.length} spaces${gf}`:`All ${full.length} spaces${gf}`;
+  $('#count').hidden=!$('#count').textContent;
+  $('#clear').setAttribute('aria-pressed',!cat&&!sclass);$('#gf').setAttribute('aria-pressed',ground);
+  renderCats();
+}
+function setCat(c){cat=(cat===c?null:c);sclass=null;open.clear();focus=null;render();if(cat)goUnits();}
+$('#cats').addEventListener('click',e=>{
+  const p=e.target.closest('[data-cat]'),g=e.target.closest('[data-sg]');
+  if(g){const c=CATS[g.dataset.sg];openDlg(`${c[0]} · ${c[1]}`,FIT[c[0]],g);return;}
+  if(p)setCat(CATS[p.dataset.cat][0]);
+  if(e.target.closest('#sgAll'))openDlg('Size guide',CATS.map(c=>`${c[0]} (${c[1]}): ${c[2]}`).join('\n\n'),e.target.closest('#sgAll'));
+  if(e.target.closest('#pgAll')){cat=null;focus=null;expandable(units()).forEach(c=>open.add(c));render();}
+});
+$('#clear').addEventListener('click',()=>{cat=null;sclass=null;focus=null;open.clear();render();});
+// Small / Medium / Large: one at a time, click again to clear; replaces a size picked in the carousel
+document.querySelectorAll('[data-sclass]').forEach(b=>b.addEventListener('click',()=>{
+  sclass=sclass===b.dataset.sclass?null:b.dataset.sclass;cat=null;focus=null;open.clear();render();}));
+$('#gf').addEventListener('click',()=>{ground=!ground;render();});
+const dlg=$('#dlg');let last=null;
+function openDlg(t,p,from){last=from;$('#dt').textContent=t;$('#dp').textContent=p;dlg.classList.add('on');$('#dclose').focus();}
+function closeDlg(){dlg.classList.remove('on');if(last)last.focus();}
+$('#dclose').addEventListener('click',closeDlg);dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))closeDlg();});
+// Size guide overlay
+const sg=$('#sg');
+function sgRender(){
+  const list=SG[sgClass],[name,range]=list[sgIdx],c=CATS.find(x=>x[0]===name);
+  sg.querySelectorAll('[data-sgc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sgc===sgClass));
+  $('#sgimg').innerHTML=catPic(c);
+  $('#sgcmp').textContent=`Tap to compare ${sgClass.toLowerCase()} sizes`;
+  $('#sgpills').innerHTML=list.map((s,i)=>`<button type="button" data-sgi="${i}" aria-pressed="${i===sgIdx}">${s[1]}</button>`).join('');
+  $('#sgname').innerHTML=`<b>${esc(name)}</b> ${range}`;
+  $('#sgdesc').textContent=c[2];
+}
+function openSg(cls,from){sgClass=cls;sgIdx=0;sgFrom=from;sgRender();sg.classList.add('on');document.body.style.overflow='hidden';$('#sgx').focus();}
+function closeSg(){sg.classList.remove('on');document.body.style.overflow='';if(sgFrom)sgFrom.focus();}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)openSg(b.dataset.sg,b);});
+sg.addEventListener('click',e=>{
+  if(e.target===sg||e.target.closest('#sgx'))return closeSg();
+  const t=e.target.closest('[data-sgc]'),p=e.target.closest('[data-sgi]');
+  if(t){sgClass=t.dataset.sgc;sgIdx=0;sgRender();}
+  if(p){sgIdx=+p.dataset.sgi;sgRender();sg.querySelector(`[data-sgi="${sgIdx}"]`).focus();}
+  if(e.target.closest('#sgsel')){const n=SG[sgClass][sgIdx][0];sgFrom=null;closeSg();cat=null;setCat(n);}
+});
+document.addEventListener('keydown',e=>{
+  if(!sg.classList.contains('on'))return;
+  if(e.key==='Escape')closeSg();
+  if(e.key==='Tab'){const f=[...sg.querySelectorAll('button')],a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
+let tt;
+$('#grid').addEventListener('click',e=>{
+  const sc=e.target.closest('[data-seecat]');
+  if(sc){const c=sc.dataset.seecat;
+    if(open.has(c)){open.delete(c);if(focus===c)focus=null;}  // Show less: other sizes come back
+    else{focus=c;open.clear();open.add(c);}                    // Show more: only this size stays in view
+    render();goUnits();
+    const b=[...document.querySelectorAll('[data-seecat]')].find(x=>x.dataset.seecat===c);if(b)b.focus({preventScroll:true});return;}
+  const f=e.target.closest('[data-fit]'),o=e.target.closest('[data-off]'),r=e.target.closest('[data-res]');
+  if(f){const u=U[f.dataset.fit];openDlg(`What fits in a ${u.cat}?`,FIT[u.cat],f);}
+  if(o){const x=OFFER[o.dataset.off];openDlg(x[0],x[1],o);}
+  if(r){const u=U[r.dataset.res],t=$('#toast');t.textContent=`${u.cat} ${u.a}m² selected. Reservation isn't connected in this prototype.`;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200);}
+});
+render();
+}
+</script>
+</body>
+</html>
