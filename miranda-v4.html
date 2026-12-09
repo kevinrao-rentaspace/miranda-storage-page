@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miranda Storage – v4.0 grid</title>
-<meta name="claude:search" content="Self-storage unit listing prototype for a Miranda store. Browse unit sizes in a swipeable size carousel, filter by size and access type, sort by price, and compare unit cards with prices and promotions in a grid or list layout. Navy and orange cards with drawn roller doors.">
+<meta name="claude:search" content="Self-storage store page prototype for Miranda, with a site header, store photos, hours and map, then a unit listing. Browse unit sizes in a swipeable size carousel, filter by size and access type, sort by price, and compare unit cards with prices and promotions in a grid or list layout. Navy and orange cards with drawn roller doors.">
 <style>
 /* Miranda store page, v4.0: list view by default on desktop, with a grid view to switch to.
    Brand navy #3D4148, orange #FFA600, page #F6F6F8; Gotham as in the brand, falling back to the system sans-serif. */
@@ -16,7 +16,7 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 .promo{background:#FDDAA9;text-align:center;font-weight:700;padding:7px 16px;font-size:15px}
-header.top{background:#fff;box-shadow:0 8px 20px -14px rgba(61,65,72,.25);position:sticky;top:0;z-index:20}
+header.top{background:#fff;box-shadow:0 8px 20px -14px rgba(61,65,72,.25);position:relative;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
 .logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;border:3px solid var(--ink);padding:6px 10px 4px}
 .logo b{font-size:20px;font-weight:800;color:var(--text)}.logo span{font-size:9px;font-weight:700;color:#B35900;letter-spacing:.12em;margin-top:3px}
@@ -52,9 +52,23 @@ h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
 .fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
 .fact b{display:block;font-size:12px;color:var(--mute);font-weight:700}
-.ticks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.ticks li{font-size:13.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.ticks li::before{content:"✓ ";color:#0E6B3B;font-weight:800}
+.ticks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;list-style:none;padding:0;margin:0}
+.ticks li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text)}
+.ticks li svg{flex:none;color:var(--or)}
+.ticks a{font-weight:800;font-size:15px;text-transform:uppercase;text-underline-offset:3px}
+.hdr{background:#fff}
+.hdr .logo{border:0;padding:0;display:inline-flex;flex-direction:column;text-decoration:none;border:1px solid #2B2F35}
+.hdr .logo .t{background:#3D4148;color:#fff;font-weight:800;font-size:16px;padding:6px 10px;letter-spacing:-.01em;white-space:nowrap}
+.hdr .logo .t i{font-style:normal;background:var(--or);color:#3D4148;padding:0 3px;margin:0 2px}
+.hdr .logo .b{background:var(--or);color:#fff;font-weight:600;font-size:13px;padding:5px 10px;letter-spacing:.04em;white-space:nowrap}
+nav.main{justify-content:flex-end;align-items:center}
+nav.main a{display:flex;align-items:center;gap:4px}nav.main a svg{color:var(--or)}
+nav.main a.box{color:var(--or)}
+.top .wrap{max-width:none;padding:10px 20px}
+.top .pill{color:var(--text)}.top .pill:first-of-type{margin-left:auto}.top .pill svg{margin-right:6px}
+.promo a{color:var(--text)}.promo svg{vertical-align:-3px;margin-left:6px}
+.storeh h1{margin:10px 0 0}
+.ticks{padding-bottom:4px}
 .scene{border-radius:18px;overflow:hidden;background:linear-gradient(#FCE9C8,#F3EFEA);min-height:320px;position:relative}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 /* size-category filter */
@@ -303,7 +317,7 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 @media(max-width:1000px){.view{display:none}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}nav.main{display:none}}
 @media(max-width:760px){.hours{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}.tabs{height:30px}.ftab{font-size:11px;padding:0 12px}
+@media(max-width:600px){.top .pill.go{margin-left:auto}.grid{grid-template-columns:minmax(0,1fr);gap:14px}.tabs{height:30px}.ftab{font-size:11px;padding:0 12px}
  .card{border-radius:14px}.pic{height:150px}.body{padding:16px;gap:10px}.card h3{font-size:18px}.sz{flex-direction:column;align-items:flex-start;gap:0;font-size:13px}
  .feat li{font-size:11.5px;padding:4px 8px}.price{font-size:30px}.price small{font-size:14px}.cta{height:48px}.facts{grid-template-columns:minmax(0,1fr)}.top .pill:not(.go){display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
 main{padding-top:32px}
@@ -330,8 +344,43 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
+<div class="promo">Up to 50% off + <a href="#">Free Truck &amp; Driver</a>*<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="2" width="12" height="9" rx="1" fill="#FFA600"/><path d="M13 5h4l3 3v3h-7z" fill="#E04B3A"/><circle cx="5" cy="13" r="2" fill="#3D4148"/><circle cx="16" cy="13" r="2" fill="#3D4148"/></svg></div>
+<header class="top hdr"><div class="wrap">
+  <a class="logo" href="#" aria-label="Rent a space Self Storage home"><span class="t">Rent<i>a</i>space</span><span class="b">SELF STORAGE</span></a>
+  <nav class="main" aria-label="Main"><a href="#">Locations<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Storage types<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Business<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">About<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Guides<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#" class="box">Box Shop</a></nav>
+  <a class="pill" href="#">My Account</a>
+  <a class="pill" href="tel:0287580000"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>8758 0000</a>
+  <a class="pill go" href="#units">View Pricing</a>
+</div></header>
 
 <main id="top">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Self storage</a><span>/</span><a href="#">Sutherland Shire</a><span>/</span><a href="#">Rent a Space Miranda Self Storage</a><span>/</span><span style="color:var(--text)">133 The Boulevarde Miranda 2228</span></nav>
+  <div class="storeh"><h1>Miranda Storage</h1></div>
+  <div class="store">
+    <div class="ph big"><svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA9E6"/><stop offset="1" stop-color="#CFE6F7"/></linearGradient></defs>
+<rect width="400" height="340" fill="url(#sky)"/><rect y="250" width="400" height="90" fill="#B9B4AA"/>
+<path d="M40 120L330 90v170H40z" fill="#E6E8EB"/><path d="M330 90l60 18v152h-60z" fill="#C9CDD2"/><rect x="40" y="112" width="290" height="14" fill="#3D4148"/>
+<g fill="#FFA600"><rect x="60" y="190" width="32" height="70"/><rect x="104" y="190" width="32" height="70"/><rect x="148" y="190" width="32" height="70"/><rect x="192" y="190" width="32" height="70"/><rect x="236" y="190" width="32" height="70"/><rect x="280" y="190" width="32" height="70"/></g>
+<g stroke="#C77F00" stroke-width="1.5"><path d="M60 200h32"/><path d="M60 210h32"/><path d="M60 220h32"/><path d="M60 230h32"/><path d="M60 240h32"/><path d="M60 250h32"/><path d="M104 200h32"/><path d="M104 210h32"/><path d="M104 220h32"/><path d="M104 230h32"/><path d="M104 240h32"/><path d="M104 250h32"/><path d="M148 200h32"/><path d="M148 210h32"/><path d="M148 220h32"/><path d="M148 230h32"/><path d="M148 240h32"/><path d="M148 250h32"/><path d="M192 200h32"/><path d="M192 210h32"/><path d="M192 220h32"/><path d="M192 230h32"/><path d="M192 240h32"/><path d="M192 250h32"/><path d="M236 200h32"/><path d="M236 210h32"/><path d="M236 220h32"/><path d="M236 230h32"/><path d="M236 240h32"/><path d="M236 250h32"/><path d="M280 200h32"/><path d="M280 210h32"/><path d="M280 220h32"/><path d="M280 230h32"/><path d="M280 240h32"/><path d="M280 250h32"/></g>
+<rect x="210" y="140" width="110" height="34" fill="#3D4148"/><rect x="210" y="174" width="110" height="10" fill="#FFA600"/><text x="265" y="163" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="sans-serif">SELF STORAGE</text>
+<path d="M0 160c20-40 50-30 60 10s-10 100-40 100H0z" fill="#5E7F4E"/><rect x="18" y="180" width="8" height="120" fill="#8B7B6A"/><path d="M300 300c20-50 80-60 100-30v70H290z" fill="#4F6E41"/></svg></div><div class="ph sm1"><svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="160" fill="#F2F3F5"/><path d="M20 10h110v150H20z" fill="#DADDE2"/><path d="M30 20h90v140H30z" fill="#BFC5CC"/><g stroke="#A6ADB5" stroke-width="2"><path d="M30 30h90"/><path d="M30 42h90"/><path d="M30 54h90"/><path d="M30 66h90"/><path d="M30 78h90"/><path d="M30 90h90"/><path d="M30 102h90"/><path d="M30 114h90"/><path d="M30 126h90"/><path d="M30 138h90"/><path d="M30 150h90"/></g><rect x="140" y="0" width="60" height="160" fill="#FFA600"/><rect x="152" y="70" width="40" height="6" fill="#8A4A10"/><rect x="152" y="120" width="40" height="6" fill="#8A4A10"/></svg></div><div class="ph sm2"><svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="160" fill="#E7E5E1"/><path d="M0 0h200v30L110 70H90L0 30z" fill="#F4F4F2"/><path d="M0 130l90-50h20l90 50v30H0z" fill="#B8B2A8"/><path d="M110 70l90-40v100l-90-50z" fill="#FFA600"/><g stroke="#C77F00" stroke-width="1.5"><path d="M118 66v28"/><path d="M132 60v40"/><path d="M146 54v52"/><path d="M160 48v64"/><path d="M174 42v76"/><path d="M188 36v88"/></g><path d="M0 30l90 40v10L0 130z" fill="#D2D5DA"/></svg></div>
+    <div class="info">
+      <p class="addr">133 The Boulevarde, Miranda, 2228</p>
+      <div class="stars"><span style="display:flex;gap:2px;color:var(--or)"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg></span><span><b style="color:var(--text)">4.9</b> (240 reviews)</span></div>
+      <a class="callbtn" href="tel:0287580000"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></span><span><b>Call our store support</b><small>8:00 AM – 8:00 PM · (02) 8758 0000</small></span></a>
+      <p class="today"><b>Today's hours</b></p>
+      <p class="todayl">Call Centre Hours: 8:00 AM – 9:00 PM<br>Office Hours: 9 AM – 5:30 PM</p>
+      <a class="allh" href="#">View all hours</a>
+    </div>
+    <div class="map"><svg viewBox="0 0 460 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="460" height="320" fill="#ECEEF0"/><g fill="#DDE7D5"><rect x="20" y="20" width="90" height="60" rx="6"/><rect x="330" y="220" width="110" height="80" rx="6"/></g>
+<g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 120L470 70"/><path d="M-10 250L470 210"/><path d="M150 -10l40 340"/><path d="M320 -10l-30 340"/></g>
+<g stroke="#fff" stroke-width="5" fill="none"><path d="M-10 190l480-50"/><path d="M60 -10l20 340"/><path d="M400 -10l20 340"/><path d="M230 80l120 140"/></g>
+<g font-family="sans-serif" font-size="11" fill="#6B7280"><text x="40" y="112" transform="rotate(-6 40 112)">The Boulevarde</text><text x="40" y="244" transform="rotate(-5 40 244)">Kingsway</text></g>
+<path d="M205 96c-13 0-22 9-22 21 0 16 22 37 22 37s22-21 22-37c0-12-9-21-22-21z" fill="#E04B3A"/><circle cx="205" cy="117" r="7" fill="#fff"/><text x="232" y="122" font-family="sans-serif" font-size="14" font-weight="700" fill="#3D4148">Miranda</text></svg><a class="mapbtn" href="#">View on map</a></div>
+  </div>
+  <ul class="ticks"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 CCTV &amp; alarms</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Convenient access</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free move-in truck &amp; driver</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Fast lifts</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Student lockers</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Trailer hire</li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Box &amp; lock shop</li><li><a href="#">View all features</a></li></ul>
+</div>
 <div class="wrap">
   <section class="sizes" aria-labelledby="sizesh" aria-roledescription="carousel">
     <div class="sizehead">
