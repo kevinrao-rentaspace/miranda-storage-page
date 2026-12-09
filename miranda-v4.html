@@ -239,7 +239,7 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 .prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto 220px;align-items:center;gap:24px;background:#fff;border-radius:14px;padding:18px 24px;box-shadow:0 1px 2px rgba(61,65,72,.06)}
 .prow h4{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .prow .pdim{font-size:14px;font-weight:600;color:var(--sub)}
-.prow .plabel{display:inline-block;margin-top:8px}
+.pcol{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.pcol .plabel{white-space:nowrap}
 .prow ul{margin:0;padding:0 0 0 18px;border-right:1px solid #E4E6EB;font-size:14px;font-weight:600;color:var(--sub);line-height:1.6}
 .prow ul{padding-right:16px}
 .pprice{display:flex;align-items:flex-end;gap:18px;white-space:nowrap}
@@ -625,9 +625,9 @@ function renderPop(){
   $('#popb').hidden=!ps.length;if(!ps.length)return;
   $('#poprows').innerHTML=ps.map(u=>{const o=OFFER[u.offer],promo=u.pct>0;
     const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months*`:`${u.pct}% off first month*`):'';
-    return `<article class="prow"><div><h4>${esc(u.cat)}</h4><span class="pdim">${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span>${promo?`<br><span class="plabel">${per}</span>`:''}</div>
+    return `<article class="prow"><div><h4>${esc(u.cat)}</h4><span class="pdim">${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span></div>
       <ul><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>${u.drive?'<li>Drive-up</li>':''}<li>${o[0]}</li>${u.left&&u.left<=3?`<li>Only ${u.left} left</li>`:''}</ul>
-      <div class="pprice">${promo?`<div><small>Standard</small><s>$${u.std}</s></div><div><small>Promo rate</small><b>$${u.pp}<span>/mo</span></b></div>`:`<div><small>Monthly</small><b>$${u.std}<span>/mo</span></b></div>`}</div>
+      <div class="pcol">${promo?`<span class="plabel">${per}</span>`:''}<div class="pprice">${promo?`<div><small>Standard</small><s>$${u.std}</s></div><div><small>Promo rate</small><b>$${u.pp}<span>/mo</span></b></div>`:`<div><small>Monthly</small><b>$${u.std}<span>/mo</span></b></div>`}</div></div>
       ${u.left?`<button class="cta" data-res="${u.i}">Reserve for free</button>`:`<a class="cta wait" href="tel:0287580000">Call (02) 8758 0000</a>`}</article>`;}).join('');
 }
 function setCat(c){cat=(cat===c?null:c);fSize.clear();open.clear();focus=null;render();if(cat)goUnits();}
