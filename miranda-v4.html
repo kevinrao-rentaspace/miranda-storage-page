@@ -621,7 +621,8 @@ function render(){
 }
 // CEO special: a promo block above the list, for popular units that match the current filters
 function renderPop(){
-  const ps=units().filter(u=>u.pop&&(!cat||u.cat===cat));
+  // one unit at most: the biggest discount, then the lowest monthly price
+  const ps=units().filter(u=>u.pop&&(!cat||u.cat===cat)).sort((x,y)=>y.pct-x.pct||eff(x)-eff(y)).slice(0,1);
   $('#popb').hidden=!ps.length;if(!ps.length)return;
   const pcts=ps.filter(u=>u.pct).map(u=>u.pct),mx=Math.max(0,...pcts);
   $('#popsave').textContent=mx?`${pcts.every(p=>p===mx)?'':'Up to '}${mx}% savings!`:'';
