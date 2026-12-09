@@ -384,7 +384,7 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
   </div>
   <section class="popb" id="popb" aria-labelledby="poph" hidden>
     <svg class="popdeco" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 7h2.6v7.5H1.5zM5.4 14.5V7.2l3-5.2c.9 0 1.6.8 1.4 1.7L9.3 6.3h4.1c.9 0 1.5.8 1.3 1.7l-1.2 5.3c-.2.7-.8 1.2-1.5 1.2z" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/></svg>
-    <div class="pophead"><div><h3 id="poph">CEO special</h3><p>Our best deals at Miranda, on special now.</p></div>
+    <div class="pophead"><div><h3 id="poph">Featured Space</h3><p>Our top pick at Miranda, on special now.</p></div>
       <div class="popsave"><b id="popsave"></b><span>* Discount reflected in rates</span></div></div>
     <div class="poprows" id="poprows"></div>
   </section>
@@ -619,7 +619,7 @@ function render(){
   renderPop();
   renderCats();
 }
-// CEO special: a promo block above the list, for popular units that match the current filters
+// Featured Space: a promo block above the list, for popular units that match the current filters
 function renderPop(){
   // one unit at most: the biggest discount, then the lowest monthly price
   const ps=units().filter(u=>u.pop&&(!cat||u.cat===cat)).sort((x,y)=>y.pct-x.pct||eff(x)-eff(y)).slice(0,1);
