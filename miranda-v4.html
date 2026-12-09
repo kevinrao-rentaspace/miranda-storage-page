@@ -65,9 +65,12 @@ nav.main{justify-content:flex-end;align-items:center}
 nav.main a{display:flex;align-items:center;gap:4px}nav.main a svg{color:var(--or)}
 nav.main a.box{color:var(--or)}
 .top .wrap{max-width:none;padding:10px 20px}
-.top .pill{color:var(--text)}.top .pill:first-of-type{margin-left:auto}.top .pill svg{margin-right:6px}
+.top .pill{color:var(--text)}.top .acc{margin-left:auto}.top .pill svg{margin-right:6px}
 .promo a{color:var(--text)}.promo svg{vertical-align:-3px;margin-left:6px}
 .storeh h1{margin:10px 0 0}
+.wrap.wide{max-width:none;background:#fff;padding:8px max(6vw,16px) 30px;border-bottom:1px solid var(--line)}
+nav.main{flex-wrap:nowrap;white-space:nowrap}
+@media(max-width:1250px){.hdr nav.main{display:none}}
 .ticks{padding-bottom:4px}
 .scene{border-radius:18px;overflow:hidden;background:linear-gradient(#FCE9C8,#F3EFEA);min-height:320px;position:relative}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
@@ -320,7 +323,7 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 @media(max-width:600px){.top .pill.go{margin-left:auto}.grid{grid-template-columns:minmax(0,1fr);gap:14px}.tabs{height:30px}.ftab{font-size:11px;padding:0 12px}
  .card{border-radius:14px}.pic{height:150px}.body{padding:16px;gap:10px}.card h3{font-size:18px}.sz{flex-direction:column;align-items:flex-start;gap:0;font-size:13px}
  .feat li{font-size:11.5px;padding:4px 8px}.price{font-size:30px}.price small{font-size:14px}.cta{height:48px}.facts{grid-template-columns:minmax(0,1fr)}.top .pill:not(.go){display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
-main{padding-top:32px}
+main{padding-top:0}.sizes{padding-top:36px}
 .shd{display:flex;align-items:center;gap:12px}
 button.svid{border:0;background:none;padding:0;cursor:pointer}
 .sgdlg{position:fixed;inset:0;background:rgba(61,65,72,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
@@ -348,13 +351,13 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
 <header class="top hdr"><div class="wrap">
   <a class="logo" href="#" aria-label="Rent a space Self Storage home"><span class="t">Rent<i>a</i>space</span><span class="b">SELF STORAGE</span></a>
   <nav class="main" aria-label="Main"><a href="#">Locations<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Storage types<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Business<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">About<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Guides<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#" class="box">Box Shop</a></nav>
-  <a class="pill" href="#">My Account</a>
+  <a class="pill acc" href="#">My Account</a>
   <a class="pill" href="tel:0287580000"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>8758 0000</a>
   <a class="pill go" href="#units">View Pricing</a>
 </div></header>
 
 <main id="top">
-<div class="wrap">
+<div class="wrap wide">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Self storage</a><span>/</span><a href="#">Sutherland Shire</a><span>/</span><a href="#">Rent a Space Miranda Self Storage</a><span>/</span><span style="color:var(--text)">133 The Boulevarde Miranda 2228</span></nav>
   <div class="storeh"><h1>Miranda Storage</h1></div>
   <div class="store">
