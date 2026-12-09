@@ -591,7 +591,7 @@ function card(u,extra){
   const tabs=[];
   if(u.left&&u.pct>=50)tabs.push(['Store special','#FFA600','#3D4148',star]);
   else if(u.pop)tabs.push(['Most popular','#1D4ED8','#fff',thumb]);
-  if(u.limited&&u.left)tabs.push(['Limited availability','rgb(255 243 221)','#8A4500','']);
+  if(u.limited&&u.left)tabs.push(['Limited availability','rgb(240 253 244)','rgb(22 101 52)','']);
   else if(u.left===0)tabs.push(['Call for availability','#6B7280','#fff','']);
   else if(u.left<=3)tabs.push([`Only ${u.left} left`,'rgb(240 253 244)','rgb(22 101 52)','']);
   const o=OFFER[u.offer], promo=u.pct>0;
