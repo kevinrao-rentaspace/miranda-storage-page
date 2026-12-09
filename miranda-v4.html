@@ -227,6 +227,29 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
  .mor{text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--mute);padding:8px 0}
  .mgot{display:block;width:100%;height:50px;margin-top:16px;border:0;border-radius:999px;background:var(--or);color:#fff;font-size:16px;font-weight:700}
 }
+.popb{position:relative;overflow:hidden;background:#EFEAE0;border:1px solid #E2D9C8;border-radius:18px;padding:22px 24px 24px;margin-bottom:28px}
+.popb[hidden]{display:none}
+.popdeco{position:absolute;right:6px;top:-26px;width:150px;height:150px;color:var(--or);opacity:.5;pointer-events:none}
+.pophead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px;padding-right:160px}
+.pophead h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em}
+.pophead p{margin:2px 0 0;font-size:14.5px;color:var(--sub)}
+.popsave{text-align:right}.popsave b{display:block;font-size:24px;font-weight:800;color:#B42420;text-transform:uppercase;line-height:1.1}
+.popsave span{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.poprows{position:relative;display:flex;flex-direction:column;gap:12px}
+.prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto 220px;align-items:center;gap:24px;background:#fff;border-radius:14px;padding:18px 24px;box-shadow:0 1px 2px rgba(61,65,72,.06)}
+.prow h4{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.prow .pdim{font-size:14px;font-weight:600;color:var(--sub)}
+.prow .plabel{display:inline-block;margin-top:8px}
+.prow ul{margin:0;padding:0 0 0 18px;border-right:1px solid #E4E6EB;font-size:14px;font-weight:600;color:var(--sub);line-height:1.6}
+.prow ul{padding-right:16px}
+.pprice{display:flex;align-items:flex-end;gap:18px;white-space:nowrap}
+.pprice small{display:block;font-size:12.5px;font-style:italic;font-weight:600;color:var(--mute)}
+.pprice s{font-size:22px;font-weight:700;color:var(--mute)}
+.pprice b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}.pprice b span{font-size:16px}
+.prow .cta{margin:0;height:50px}
+@media(max-width:1000px){.prow{grid-template-columns:minmax(0,1fr) auto;gap:14px 20px}.prow ul{border:0;padding-right:0}.prow .cta{grid-column:1/-1}}
+@media(max-width:600px){.popb{padding:18px 14px 14px}.pophead{padding-right:70px}.pophead h3{font-size:22px}.popsave{text-align:left}.popsave b{font-size:20px}.popdeco{width:96px;height:96px;right:-18px;top:-30px;opacity:.35}
+ .prow{grid-template-columns:minmax(0,1fr);padding:16px}.prow h4{font-size:19px}.pprice b{font-size:30px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:60;max-width:90vw}
 @media(max-width:1000px){.cats{--peek:3.3}}
 @media(max-width:700px){.cats{--peek:1.7;gap:12px;grid-auto-columns:calc((100% - (var(--peek) - 1) * 12px) / var(--peek))}.carnav{display:none}.cat .cpic{height:96px}.sg{top:66px;right:8px}.cat .cb{padding:12px 14px 14px}.cat h3{font-size:16px}.cat p{font-size:13px}}
@@ -359,6 +382,12 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
     </div>
     </div>
   </div>
+  <section class="popb" id="popb" aria-labelledby="poph" hidden>
+    <svg class="popdeco" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 7h2.6v7.5H1.5zM5.4 14.5V7.2l3-5.2c.9 0 1.6.8 1.4 1.7L9.3 6.3h4.1c.9 0 1.5.8 1.3 1.7l-1.2 5.3c-.2.7-.8 1.2-1.5 1.2z" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/></svg>
+    <div class="pophead"><div><h3 id="poph">Most popular</h3><p>Our most-booked sizes at Miranda, on special now.</p></div>
+      <div class="popsave"><b id="popsave"></b><span>* Discount reflected in rates</span></div></div>
+    <div class="poprows" id="poprows"></div>
+  </section>
   <div class="grid list" id="grid"></div>
   <p class="note">Prices include GST. *Promotional price applies for the months shown, then the standard monthly rate. Availability is confirmed at reservation.</p>
 </div></section>
@@ -587,7 +616,22 @@ function render(){
   $('#count').textContent=(!overview||focus)?`${list.length} space${list.length===1?'':'s'}${gf} · ${ord}`:
     !open.size?(nf?`${full.length} space${full.length===1?'':'s'} match${full.length===1?'es':''}${gf}`:''):list.length<full.length?`${list.length} of ${full.length} spaces${gf}`:`All ${full.length} spaces${gf}`;
   $('#count').hidden=!$('#count').textContent;
+  renderPop();
   renderCats();
+}
+// Most popular: a promo block above the list, for popular units that match the current filters
+function renderPop(){
+  const ps=units().filter(u=>u.pop&&(!cat||u.cat===cat));
+  $('#popb').hidden=!ps.length;if(!ps.length)return;
+  const pcts=ps.filter(u=>u.pct).map(u=>u.pct),mx=Math.max(0,...pcts);
+  $('#popsave').textContent=mx?`${pcts.every(p=>p===mx)?'':'Up to '}${mx}% savings!`:'';
+  $('#popsave').parentNode.hidden=!mx;
+  $('#poprows').innerHTML=ps.map(u=>{const o=OFFER[u.offer],promo=u.pct>0;
+    const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months*`:`${u.pct}% off first month*`):'';
+    return `<article class="prow"><div><h4>${esc(u.cat)}</h4><span class="pdim">${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span>${promo?`<br><span class="plabel">${per}</span>`:''}</div>
+      <ul><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>${u.drive?'<li>Drive-up</li>':''}<li>${o[0]}</li>${u.left&&u.left<=3?`<li>Only ${u.left} left</li>`:''}</ul>
+      <div class="pprice">${promo?`<div><small>Standard</small><s>$${u.std}</s></div><div><small>Promo rate</small><b>$${u.pp}<span>/mo</span></b></div>`:`<div><small>Monthly</small><b>$${u.std}<span>/mo</span></b></div>`}</div>
+      ${u.left?`<button class="cta" data-res="${u.i}">Reserve for free</button>`:`<a class="cta wait" href="tel:0287580000">Call (02) 8758 0000</a>`}</article>`;}).join('');
 }
 function setCat(c){cat=(cat===c?null:c);fSize.clear();open.clear();focus=null;render();if(cat)goUnits();}
 $('#cats').addEventListener('click',e=>{
@@ -645,6 +689,8 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
 });
 let tt;
+$('#popb').addEventListener('click',e=>{const r=e.target.closest('[data-res]');if(!r)return;const u=U[r.dataset.res],t=$('#toast');
+  t.textContent=`${u.cat} ${u.a}m² selected. Reservation isn't connected in this prototype.`;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200);});
 // Offer info (page dims slightly behind it): a card that opens above its info icon (below if no room); free move-in help is a bottom sheet on phones
 const POPS={truck:$('#tpop'),mf:$('#mpop')};let pop=null,popFrom=null;
 const sheet=()=>pop===POPS.mf&&matchMedia('(max-width:600px)').matches;
