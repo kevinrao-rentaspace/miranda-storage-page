@@ -531,6 +531,9 @@ const U=[
 ['Oversized Garage',6,3.5,21,'L',943,50,1,472,471,1,'truck'],
 ['Oversized Garage',5,4.8,24,'L',1054,50,1,527,527,1,'truck']
 ].map((r,i)=>({i,cat:r[0],l:r[1],w:r[2],a:r[3],floor:r[4],std:r[5],pct:r[6],mo:r[7],pp:r[8],save:r[9],left:r[10],offer:r[11],pop:!!r[12]}));
+// Locker (Small): online-only price, limited availability, no move-in offer
+U.push({i:U.length,cat:'Locker',l:1.1,w:1,a:1.1,floor:'G',std:109,pct:0,mo:0,pp:0,save:0,left:5,offer:null,pop:false,
+  limited:true,feats:['Alarmed unit','Access 365 days'],plabel:'Online only price'});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cat=null;
@@ -588,16 +591,17 @@ function card(u,extra){
   const tabs=[];
   if(u.left&&u.pct>=50)tabs.push(['Store special','#FFA600','#3D4148',star]);
   else if(u.pop)tabs.push(['Most popular','#1D4ED8','#fff',thumb]);
-  if(u.left===0)tabs.push(['Call for availability','#6B7280','#fff','']);
+  if(u.limited&&u.left)tabs.push(['Limited availability','rgb(255 243 221)','#8A4500','']);
+  else if(u.left===0)tabs.push(['Call for availability','#6B7280','#fff','']);
   else if(u.left<=3)tabs.push([`Only ${u.left} left`,'rgb(240 253 244)','rgb(22 101 52)','']);
   const o=OFFER[u.offer], promo=u.pct>0;
   const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months`:`${u.pct}% off first month`):'';
   return `<div class="cell"><div class="tabs">${tabs.map((t,k)=>`<span class="ftab" style="background:${t[1]};color:${t[2]};z-index:${10-k}">${t[3]}${t[0]}</span>`).join('')}</div>
-  <article class="card${tabs.length?' tabbed':''}"><div class="pic">${pic(u)}</div><div class="body">
+  <article class="card${tabs.length?' tabbed':''}"><div class="pic">${u.cat==='Locker'?catPic(CATS[0]):pic(u)}</div><div class="body">
     <div><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
-    <ul class="feat"><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>${u.drive?'<li>Drive-up</li>':''}${u.veh?'<li>Vehicle storage</li>':''}      <li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li></ul>
+    <ul class="feat"><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>${u.drive?'<li>Drive-up</li>':''}${u.veh?'<li>Vehicle storage</li>':''}${(u.feats||[]).map(f=>`<li>${esc(f)}</li>`).join('')}${o?`<li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li>`:''}</ul>
     <div class="rule"></div>
-    <div class="pr">${promo?`<span class="plabel">${per}</span>`:'<span class="mlabel">Monthly price</span>'}
+    <div class="pr">${promo?`<span class="plabel">${per}</span>`:`<span class="mlabel">${u.plabel||'Monthly price'}</span>`}
       <span class="price">$${promo?u.pp:u.std}<small>${promo?'/mo*':'/mo'}</small></span>
       ${promo?`<span class="then">then $${u.std}/mo</span><span class="save">${tag}Save up to $${u.save}</span>`:''}</div>
     ${u.left?`<button class="cta" data-res="${u.i}">Reserve for free</button>`:`<a class="cta wait" href="tel:0287580000">Call (02) 8758 0000</a>`}
