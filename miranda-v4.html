@@ -229,12 +229,18 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 }
 .popb{position:relative;overflow:hidden;background:#EFEAE0;border:1px solid #E2D9C8;border-radius:18px;padding:22px 24px 24px;margin-bottom:28px}
 .popb[hidden]{display:none}
-.popdeco{position:absolute;right:6px;top:-26px;width:150px;height:150px;color:var(--or);opacity:.5;pointer-events:none}
-.pophead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px;padding-right:160px}
+.pophead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .pophead h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em}
 .pophead p{margin:2px 0 0;font-size:14.5px;color:var(--sub)}
 .popsave{text-align:right}.popsave b{display:block;font-size:24px;font-weight:800;color:#B42420;text-transform:uppercase;line-height:1.1}
 .popsave span{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.cdown{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.cdl{font-size:12.5px;font-weight:700;color:var(--sub)}
+.cdb{display:flex;gap:6px}
+.cdb span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:56px;background:#fff;border:1px solid #E2D9C8;border-radius:10px}
+.cdb b{font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.cdb i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--mute);margin-top:3px}
+.cdown.done .cdb{display:none}
 .poprows{position:relative;display:flex;flex-direction:column;gap:12px}
 .prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto 220px;align-items:center;gap:24px;background:#fff;border-radius:14px;padding:18px 24px;box-shadow:0 1px 2px rgba(61,65,72,.06)}
 .prow h4{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
@@ -248,8 +254,7 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 .pprice b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}.pprice b span{font-size:16px}
 .prow .cta{margin:0;height:50px}
 @media(max-width:1000px){.prow{grid-template-columns:minmax(0,1fr) auto;gap:14px 20px}.prow ul{border:0;padding-right:0}.prow .cta{grid-column:1/-1}}
-@media(max-width:600px){.popb{padding:18px 14px 14px}.pophead{padding-right:70px}.pophead h3{font-size:22px}.popsave{text-align:left}.popsave b{font-size:20px}.popdeco{width:96px;height:96px;right:-18px;top:-30px;opacity:.35}
- .prow{grid-template-columns:minmax(0,1fr);padding:16px}.prow h4{font-size:19px}.pprice b{font-size:30px}}
+@media(max-width:600px){.cdown{align-items:flex-start;width:100%}.cdb{width:100%}.cdb span{width:auto;flex:1;height:52px}.popb{padding:18px 14px 14px}.pophead{padding-right:70px}.pophead h3{font-size:22px}.popsave{text-align:left}.popsave b{font-size:20px} .prow{grid-template-columns:minmax(0,1fr);padding:16px}.prow h4{font-size:19px}.pprice b{font-size:30px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:60;max-width:90vw}
 @media(max-width:1000px){.cats{--peek:3.3}}
 @media(max-width:700px){.cats{--peek:1.7;gap:12px;grid-auto-columns:calc((100% - (var(--peek) - 1) * 12px) / var(--peek))}.carnav{display:none}.cat .cpic{height:96px}.sg{top:66px;right:8px}.cat .cb{padding:12px 14px 14px}.cat h3{font-size:16px}.cat p{font-size:13px}}
@@ -383,8 +388,9 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
     </div>
   </div>
   <section class="popb" id="popb" aria-labelledby="poph" hidden>
-    <svg class="popdeco" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 7h2.6v7.5H1.5zM5.4 14.5V7.2l3-5.2c.9 0 1.6.8 1.4 1.7L9.3 6.3h4.1c.9 0 1.5.8 1.3 1.7l-1.2 5.3c-.2.7-.8 1.2-1.5 1.2z" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/></svg>
-    <div class="pophead"><div><h3 id="poph">Featured Space</h3><p>Our top pick at Miranda, on special now.</p></div></div>
+    <div class="pophead"><div><h3 id="poph">Featured Space</h3><p>Our top pick at Miranda, on special now.</p></div>
+      <div class="cdown" id="cdown" aria-live="off"><span class="cdl">Offer ends in</span>
+        <div class="cdb"><span><b id="cdd">00</b><i>Days</i></span><span><b id="cdh">00</b><i>Hrs</i></span><span><b id="cdm">00</b><i>Mins</i></span><span><b id="cds">00</b><i>Secs</i></span></div></div></div>
     <div class="poprows" id="poprows"></div>
   </section>
   <div class="grid list" id="grid"></div>
@@ -686,6 +692,13 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
 });
 let tt;
+// Featured Space countdown: to the end of 31 December (viewer's local time)
+{const END=new Date(2026,11,31,23,59,59),pad=n=>String(n).padStart(2,'0');let tm;
+ const tick=()=>{let d=Math.max(0,Math.floor((END-Date.now())/1000));
+   if(!d){$('#cdown').classList.add('done');$('#cdown .cdl').textContent='Offer ended';clearInterval(tm);return;}
+   $('#cdd').textContent=pad(Math.floor(d/86400));$('#cdh').textContent=pad(Math.floor(d%86400/3600));
+   $('#cdm').textContent=pad(Math.floor(d%3600/60));$('#cds').textContent=pad(d%60);};
+ tick();tm=setInterval(tick,1000);}
 $('#popb').addEventListener('click',e=>{const r=e.target.closest('[data-res]');if(!r)return;const u=U[r.dataset.res],t=$('#toast');
   t.textContent=`${u.cat} ${u.a}m² selected. Reservation isn't connected in this prototype.`;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200);});
 // Offer info (page dims slightly behind it): a card that opens above its info icon (below if no room); free move-in help is a bottom sheet on phones
