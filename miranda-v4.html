@@ -202,6 +202,31 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 .tpop ul{margin:0 0 14px;padding-left:24px;color:var(--mute);line-height:1.6}
 .tpop .tact{font-weight:800;font-size:16px;margin:16px 0 10px}
 .tpop .ttc a{color:var(--or);font-weight:600;text-underline-offset:2px}
+.mpop{padding:22px 24px 18px}
+.mpop h3{margin:0 0 2px;font-size:19px;font-weight:800;line-height:1.25}
+.mpop .mlead{font-size:14.5px;color:var(--sub);line-height:1.5;margin:0 0 14px}
+.mpop h4{font-size:13px;letter-spacing:.03em;margin:0 0 6px}
+.mpop ul{color:var(--sub);font-size:14.5px;line-height:1.55;padding-left:20px;margin:0 0 14px}
+.mpop ul li{margin-bottom:3px}.mpop ul b{color:var(--text);font-weight:700}
+.mfoot{border-top:1px solid #ECEDF1;padding-top:12px;font-size:13px;color:var(--sub)}
+.mfoot a{color:#B35900;font-weight:700;text-underline-offset:2px}
+.mgrab,.mx,.mico,.mopts,.mgot{display:none}
+.mback{position:fixed;inset:0;background:rgba(61,65,72,.5);z-index:44}
+.mback[hidden]{display:none}
+@media(max-width:600px){
+ .mpop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:10px 20px 20px;z-index:45;box-shadow:0 -8px 30px -10px rgba(61,65,72,.4)}
+ .mgrab{display:block;width:40px;height:4px;border-radius:2px;background:#D5D8DE;margin:0 auto 14px}
+ .mhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}.mhead>div{flex:1}
+ .mico{display:block;flex:none;margin-top:2px}
+ .mx{display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;margin:-6px -8px 0 0;border:0;background:none;color:var(--text);border-radius:50%}
+ .mpop h3{font-size:18px}.mpop .mlead{font-size:14px;margin-bottom:12px}
+ .mdesk{display:none}
+ .mopts{display:block;margin-bottom:16px}
+ .mopt{border:1px solid var(--line);border-radius:12px;padding:12px 16px}.mopt b{display:block;font-size:15px}.mopt span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+ .mor{text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--mute);padding:8px 0}
+ .mgot{display:block;width:100%;height:50px;margin-top:16px;border:0;border-radius:999px;background:var(--or);color:#fff;font-size:16px;font-weight:700}
+}
+@media(min-width:601px){.mback{display:none}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:60;max-width:90vw}
 @media(max-width:1000px){.cats{--peek:3.3}}
 @media(max-width:700px){.cats{--peek:1.7;gap:12px;grid-auto-columns:calc((100% - (var(--peek) - 1) * 12px) / var(--peek))}.carnav{display:none}.cat .cpic{height:96px}.sg{top:66px;right:8px}.cat .cb{padding:12px 14px 14px}.cat h3{font-size:16px}.cat p{font-size:13px}}
@@ -342,6 +367,23 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div><h3 id="dt"></h3><p id="dp"></p><button class="cta" id="dclose" style="height:44px">Got it</button></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="mback" id="mback" hidden></div>
+<div class="tpop mpop" id="mpop" role="dialog" aria-modal="false" aria-labelledby="mpt" hidden>
+  <span class="mgrab" aria-hidden="true"></span>
+  <div class="mhead"><svg class="mico" width="52" height="40" viewBox="0 0 52 40" aria-hidden="true"><rect x="6" y="4" width="34" height="22" rx="3" fill="#F6E7C8"/><path d="M6 8h34" stroke="#E6CFA3" stroke-width="2"/><rect x="4" y="25" width="38" height="5" rx="1.5" fill="#FFA600"/><path d="M42 27.5h8" stroke="#FFA600" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="33" r="5" fill="#3D4148"/><circle cx="18" cy="33" r="2" fill="#C9CCD1"/></svg><div><h3 id="mpt">You may qualify for a free move</h3>
+    <p class="mlead">Depending on your unit and booking, we may be able to help with your move at no extra cost.</p></div>
+    <button type="button" class="mx" id="mx" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  <h4>What you may qualify for</h4>
+  <ul class="mdesk"><li><b>Free trailer hire</b> up to 7hrs, or</li><li><b>Free truck &amp; driver</b> (3.5 tonne pantech and professional driver) when you prepay promotion period upfront</li></ul>
+  <div class="mopts"><div class="mopt"><b>Free trailer hire</b><span>up to 7hrs</span></div><div class="mor">or</div>
+    <div class="mopt"><b>Free truck &amp; driver</b><span>3.5 tonne pantech and professional driver, when you prepay promotion period upfront</span></div></div>
+  <h4>What to expect</h4>
+  <ul><li>Choose your move-in date and we'll confirm which option applies [at checkout / before your move]</li>
+    <li><b>Trailer:</b> you load, tow and unload. You'll need a vehicle with a tow bar.</li>
+    <li><b>Truck:</b> you load (1 hour), we transport your items, you unload into your unit</li></ul>
+  <p class="mfoot">Subject to eligibility and availability. Full T&amp;Cs <a href="#" class="tc">[HERE]</a>.</p>
+  <button type="button" class="mgot" id="mgot">Got it</button>
+</div>
 <div class="tpop" id="tpop" role="dialog" aria-label="Free truck and driver" hidden>
   <p class="tlead">We'll provide a truck and a driver.</p>
   <h4>Included</h4>
@@ -349,7 +391,7 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
   <h4>What to expect</h4>
   <ul><li>You load your items into the truck (1 hour)</li><li>We transport your items to our facility</li><li>You unload items and move them into your unit</li></ul>
   <p class="tact">Act now! Free appointments are limited.</p>
-  <p class="ttc">Full T&amp;C's available <a href="#" id="tcLink">HERE.</a></p>
+  <p class="ttc">Full T&amp;C's available <a href="#" class="tc">HERE.</a></p>
 </div>
 <div class="sgdlg" id="sg" role="dialog" aria-modal="true" aria-labelledby="sgt"><div class="sgbox">
   <div class="sghead"><h2 id="sgt">Storage Size Guide</h2><button type="button" class="sgx" id="sgx" aria-label="Close size guide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
@@ -603,18 +645,24 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
 });
 let tt;
-// Free truck & driver: a card that opens above its info icon (below if there's no room)
-const tpop=$('#tpop');let popFrom=null;
-function placePop(){if(!popFrom)return;const r=popFrom.getBoundingClientRect(),w=tpop.offsetWidth,h=tpop.offsetHeight;
+// Offer info: a card that opens above its info icon (below if no room); free move-in help is a bottom sheet on phones
+const POPS={truck:$('#tpop'),mf:$('#mpop')};let pop=null,popFrom=null;
+const sheet=()=>pop===POPS.mf&&matchMedia('(max-width:600px)').matches;
+function placePop(){if(!pop)return;$('#mback').hidden=!sheet();document.body.style.overflow=sheet()?'hidden':'';
+  if(sheet()){pop.style.left='';pop.style.top='';return;}
+  const r=popFrom.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
   const left=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12));
   const top=r.top-h-12>8?r.top-h-12:r.bottom+12;
-  tpop.style.left=left+scrollX+'px';tpop.style.top=top+scrollY+'px';}
-function closePop(){if(!popFrom)return;tpop.hidden=true;popFrom.setAttribute('aria-expanded','false');const f=popFrom;popFrom=null;return f;}
-function togglePop(b){if(popFrom===b){closePop();return;}closePop();popFrom=b;b.setAttribute('aria-expanded','true');tpop.hidden=false;placePop();}
-document.addEventListener('click',e=>{if(popFrom&&!e.target.closest('#tpop')&&!e.target.closest('[data-off=truck]'))closePop();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popFrom){const f=closePop();f.focus();}});
+  pop.style.left=left+scrollX+'px';pop.style.top=top+scrollY+'px';}
+function closePop(){if(!pop)return;pop.hidden=true;$('#mback').hidden=true;document.body.style.overflow='';
+  popFrom.setAttribute('aria-expanded','false');const f=popFrom;pop=popFrom=null;return f;}
+function togglePop(b){if(popFrom===b){closePop();return;}closePop();pop=POPS[b.dataset.off];popFrom=b;
+  b.setAttribute('aria-expanded','true');pop.hidden=false;placePop();if(sheet())$('#mx').focus();}
+document.addEventListener('click',e=>{if(pop&&!e.target.closest('.tpop')&&!e.target.closest('[data-off]'))closePop();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop){const f=closePop();f.focus();}});
 addEventListener('resize',placePop);
-$('#tcLink').addEventListener('click',e=>e.preventDefault());
+[$('#mx'),$('#mgot')].forEach(x=>x.addEventListener('click',()=>{const f=closePop();if(f)f.focus();}));
+document.querySelectorAll('.tc').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 $('#grid').addEventListener('click',e=>{
   const sc=e.target.closest('[data-seecat]');
   if(sc){const c=sc.dataset.seecat;
@@ -624,7 +672,7 @@ $('#grid').addEventListener('click',e=>{
     const b=[...document.querySelectorAll('[data-seecat]')].find(x=>x.dataset.seecat===c);if(b)b.focus({preventScroll:true});return;}
   const f=e.target.closest('[data-fit]'),o=e.target.closest('[data-off]'),r=e.target.closest('[data-res]');
   if(f){const u=U[f.dataset.fit];openDlg(`What fits in a ${u.cat}?`,FIT[u.cat],f);}
-  if(o){if(o.dataset.off==='truck'){togglePop(o);return;}const x=OFFER[o.dataset.off];openDlg(x[0],x[1],o);}
+  if(o){if(POPS[o.dataset.off]){togglePop(o);return;}const x=OFFER[o.dataset.off];openDlg(x[0],x[1],o);}
   if(r){const u=U[r.dataset.res],t=$('#toast');t.textContent=`${u.cat} ${u.a}m² selected. Reservation isn't connected in this prototype.`;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200);}
 });
 // Grid / List layout (desktop); list is the default, the choice is remembered where storage works
