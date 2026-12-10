@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miranda Storage – v4.0 grid</title>
-<meta name="claude:search" content="Self-storage store page prototype for Miranda, with a site header, store photos, hours and map, then a unit listing. Browse unit sizes in a swipeable size carousel, filter by size and access type, sort by price, and compare unit cards with prices and promotions in a grid or list layout. Navy and orange cards with drawn roller doors.">
+<meta name="claude:search" content="Self-storage store page prototype for Miranda, with store photos, hours and map, then a unit listing. Browse unit sizes in a swipeable size carousel, filter by size and access type, sort by price, and compare unit cards with prices and promotions in a grid or list layout. Navy and orange cards with drawn roller doors.">
 <style>
 /* Miranda store page, v4.0: list view by default on desktop, with a grid view to switch to.
    Brand navy #3D4148, orange #FFA600, page #F6F6F8; Gotham as in the brand, falling back to the system sans-serif. */
@@ -250,27 +250,23 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
 .pophead p{margin:2px 0 0;font-size:14.5px;color:var(--sub)}
 .popsave{text-align:right}.popsave b{display:block;font-size:24px;font-weight:800;color:#B42420;text-transform:uppercase;line-height:1.1}
 .popsave span{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
-.cdown{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.cdl{font-size:12.5px;font-weight:700;color:var(--sub)}
-.cdb{display:flex;gap:6px}
-.cdb span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:56px;background:#fff;border:1px solid #E2D9C8;border-radius:10px}
-.cdb b{font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.cdb i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--mute);margin-top:3px}
-.cdown.done .cdb{display:none}
+.cdown{font-size:14.5px;font-weight:600;color:var(--sub)}.cdown b{font-weight:800;color:var(--text)}
 .poprows{position:relative;display:flex;flex-direction:column;gap:12px}
 .prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto 220px;align-items:center;gap:24px;background:#fff;border-radius:14px;padding:18px 24px;box-shadow:0 1px 2px rgba(61,65,72,.06)}
 .prow h4{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .prow .pdim{font-size:14px;font-weight:600;color:var(--sub)}
 .pcol{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.pcol .plabel{white-space:nowrap}
-.prow ul{margin:0;padding:0 0 0 18px;border-right:1px solid #E4E6EB;font-size:14px;font-weight:600;color:var(--sub);line-height:1.6}
-.prow ul{padding-right:16px}
+.prow ul{list-style:none;margin:0;padding:0 16px 0 0;border-right:1px solid #E4E6EB;display:flex;flex-wrap:wrap;align-content:center;gap:6px}
+.prow li{font-size:13px;font-weight:600;line-height:1.3;color:var(--sub);background:#F1F2F5;border-radius:6px;padding:6px 12px;white-space:nowrap}
+.prow li.left{background:rgb(240 253 244);color:rgb(22 101 52);font-weight:700}
+.prow li.offer{display:flex;align-items:center;gap:2px;padding:2px 2px 2px 12px}
 .pprice{display:flex;align-items:flex-end;gap:18px;white-space:nowrap}
 .pprice small{display:block;font-size:12.5px;font-style:italic;font-weight:600;color:var(--mute)}
 .pprice s{font-size:22px;font-weight:700;color:var(--mute)}
 .pprice b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}.pprice b span{font-size:16px}
 .prow .cta{margin:0;height:50px}
 @media(max-width:1000px){.prow{grid-template-columns:minmax(0,1fr) auto;gap:14px 20px}.prow ul{border:0;padding-right:0}.prow .cta{grid-column:1/-1}}
-@media(max-width:600px){.cdown{align-items:flex-start;width:100%}.cdb{width:100%}.cdb span{width:auto;flex:1;height:52px}.popb{padding:18px 14px 14px}.pophead{padding-right:70px}.pophead h3{font-size:22px}.popsave{text-align:left}.popsave b{font-size:20px} .prow{grid-template-columns:minmax(0,1fr);padding:16px}.prow h4{font-size:19px}.pprice b{font-size:30px}}
+@media(max-width:600px){.popb{padding:18px 14px 14px}.pophead{padding-right:70px}.pophead h3{font-size:22px}.popsave{text-align:left}.popsave b{font-size:20px} .prow{grid-template-columns:minmax(0,1fr);padding:16px}.prow h4{font-size:19px}.pprice b{font-size:30px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:60;max-width:90vw}
 @media(max-width:1000px){.cats{--peek:3.3}}
 @media(max-width:700px){.cats{--peek:1.7;gap:12px;grid-auto-columns:calc((100% - (var(--peek) - 1) * 12px) / var(--peek))}.carnav{display:none}.cat .cpic{height:96px}.sg{top:66px;right:8px}.cat .cb{padding:12px 14px 14px}.cat h3{font-size:16px}.cat p{font-size:13px}}
@@ -348,15 +344,6 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="promo">Up to 50% off + <a href="#">Free Truck &amp; Driver</a>*<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="2" width="12" height="9" rx="1" fill="#FFA600"/><path d="M13 5h4l3 3v3h-7z" fill="#E04B3A"/><circle cx="5" cy="13" r="2" fill="#3D4148"/><circle cx="16" cy="13" r="2" fill="#3D4148"/></svg></div>
-<header class="top hdr"><div class="wrap">
-  <a class="logo" href="#"><img src="data:image/png;base64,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" width="130" height="62" alt="Rent a space Self Storage"></a>
-  <nav class="main" aria-label="Main"><a href="#">Locations<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Storage types<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Business<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">About<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#">Guides<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="#" class="box">Box Shop</a></nav>
-  <a class="pill acc" href="#">My Account</a>
-  <a class="pill" href="tel:0287580000"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>8758 0000</a>
-  <a class="pill go" href="#units">View Pricing</a>
-</div></header>
-
 <main id="top">
 <div class="wrap wide">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Self storage</a><span>/</span><a href="#">Sutherland Shire</a><span>/</span><a href="#">Rent a Space Miranda Self Storage</a><span>/</span><span style="color:var(--text)">133 The Boulevarde Miranda 2228</span></nav>
@@ -440,8 +427,7 @@ button.svid{border:0;background:none;padding:0;cursor:pointer}
   </div>
   <section class="popb" id="popb" aria-labelledby="poph" hidden>
     <div class="pophead"><div><h3 id="poph">Featured Space</h3><p>Our top pick at Miranda, on special now.</p></div>
-      <div class="cdown" id="cdown" aria-live="off"><span class="cdl">Offer ends in</span>
-        <div class="cdb"><span><b id="cdd">00</b><i>Days</i></span><span><b id="cdh">00</b><i>Hrs</i></span><span><b id="cdm">00</b><i>Mins</i></span><span><b id="cds">00</b><i>Secs</i></span></div></div></div>
+      <div class="cdown" id="cdown">Offer ends on <b>31st of December</b></div></div>
     <div class="poprows" id="poprows"></div>
   </section>
   <div class="grid list" id="grid"></div>
@@ -687,7 +673,7 @@ function renderPop(){
   $('#poprows').innerHTML=ps.map(u=>{const o=OFFER[u.offer],promo=u.pct>0;
     const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months*`:`${u.pct}% off first month*`):'';
     return `<article class="prow"><div><h4>${esc(u.cat)}</h4><span class="pdim">${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span></div>
-      <ul><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>${u.drive?'<li>Drive-up</li>':''}<li>${o[0]}</li>${u.left&&u.left<=3?`<li>Only ${u.left} left</li>`:''}</ul>
+      <ul><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>${u.drive?'<li>Drive-up</li>':''}<li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li>${u.left&&u.left<=3?`<li class="left">Only ${u.left} left</li>`:''}</ul>
       <div class="pcol">${promo?`<span class="plabel">${per}</span>`:''}<div class="pprice">${promo?`<div><small>Standard</small><s>$${u.std}</s></div><div><small>Promo rate</small><b>$${u.pp}<span>/mo</span></b></div>`:`<div><small>Monthly</small><b>$${u.std}<span>/mo</span></b></div>`}</div></div>
       ${u.left?`<button class="cta" data-res="${u.i}">Reserve for free</button>`:`<a class="cta wait" href="tel:0287580000">Call (02) 8758 0000</a>`}</article>`;}).join('');
 }
@@ -747,14 +733,7 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
 });
 let tt;
-// Featured Space countdown: to the end of 31 December (viewer's local time)
-{const END=new Date(2026,11,31,23,59,59),pad=n=>String(n).padStart(2,'0');let tm;
- const tick=()=>{let d=Math.max(0,Math.floor((END-Date.now())/1000));
-   if(!d){$('#cdown').classList.add('done');$('#cdown .cdl').textContent='Offer ended';clearInterval(tm);return;}
-   $('#cdd').textContent=pad(Math.floor(d/86400));$('#cdh').textContent=pad(Math.floor(d%86400/3600));
-   $('#cdm').textContent=pad(Math.floor(d%3600/60));$('#cds').textContent=pad(d%60);};
- tick();tm=setInterval(tick,1000);}
-$('#popb').addEventListener('click',e=>{const r=e.target.closest('[data-res]');if(!r)return;const u=U[r.dataset.res],t=$('#toast');
+$('#popb').addEventListener('click',e=>{const o=e.target.closest('[data-off]');if(o){if(POPS[o.dataset.off]){togglePop(o);return;}const x=OFFER[o.dataset.off];openDlg(x[0],x[1],o);return;}const r=e.target.closest('[data-res]');if(!r)return;const u=U[r.dataset.res],t=$('#toast');
   t.textContent=`${u.cat} ${u.a}m² selected. Reservation isn't connected in this prototype.`;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200);});
 // Offer info (page dims slightly behind it): a card that opens above its info icon (below if no room); free move-in help is a bottom sheet on phones
 const POPS={truck:$('#tpop'),mf:$('#mpop')};let pop=null,popFrom=null;
