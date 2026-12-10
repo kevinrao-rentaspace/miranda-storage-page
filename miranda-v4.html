@@ -125,7 +125,6 @@ nav.main{flex-wrap:nowrap;white-space:nowrap}
 .ftab+.ftab{margin-left:4px}
 .card{flex:1;background:#fff;overflow:hidden;display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(61,65,72,.04)}
 .card.tabbed{border-top-left-radius:0}
-.card.special{border:2px solid #FFA600;box-shadow:0 4px 14px rgba(255,166,0,.14)}
 .pic{height:200px;background:#F3EFEA;display:flex;align-items:flex-end;justify-content:center}
 .pic svg{width:100%;height:100%}
 .body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px}
@@ -244,7 +243,7 @@ footer.site{display:grid;grid-template-columns:minmax(260px,344px) minmax(0,1fr)
  .mor{text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--mute);padding:8px 0}
  .mgot{display:block;width:100%;height:50px;margin-top:16px;border:0;border-radius:999px;background:var(--or);color:#fff;font-size:16px;font-weight:700}
 }
-.popb{position:relative;overflow:hidden;background:#EFEAE0;border:1px solid #E2D9C8;border-radius:18px;padding:22px 24px 24px;margin-bottom:28px}
+.popb{position:relative;overflow:hidden;background:#EFEAE0;border:2px solid #FFA600;border-radius:18px;padding:22px 24px 24px;margin-bottom:28px}
 .popb[hidden]{display:none}
 .pophead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .pophead h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em}
@@ -599,7 +598,7 @@ function card(u,extra){
   const o=OFFER[u.offer], promo=u.pct>0;
   const per=promo?(u.mo>1?`${u.pct}% off first ${u.mo} months`:`${u.pct}% off first month`):'';
   return `<div class="cell"><div class="tabs">${tabs.map((t,k)=>`<span class="ftab" style="background:${t[1]};color:${t[2]};z-index:${10-k}">${t[3]}${t[0]}</span>`).join('')}</div>
-  <article class="card${tabs.length?' tabbed':''}${u.left&&u.pct>=50?' special':''}"><div class="pic">${u.cat==='Locker'?catPic(CATS[0]):pic(u)}</div><div class="body">
+  <article class="card${tabs.length?' tabbed':''}"><div class="pic">${u.cat==='Locker'?catPic(CATS[0]):pic(u)}</div><div class="body">
     <div><h3>${esc(u.cat)}</h3><div class="sz"><span>${u.a}m² · ${u.l}m(L) × ${u.w}m(W)</span><button class="fit" data-fit="${u.i}">What will fit?</button></div></div>
     <ul class="feat"><li>${u.floor==='G'?'Ground floor':'Lift access'}</li>${u.drive?'<li>Drive-up</li>':''}${u.veh?'<li>Vehicle storage</li>':''}${(u.feats||[]).map(f=>`<li>${esc(f)}</li>`).join('')}${o?`<li class="offer ${u.offer}">${o[0]}<button type="button" data-off="${u.offer}" aria-label="About ${esc(o[0])}">${info}</button></li>`:''}</ul>
     <div class="rule"></div>
